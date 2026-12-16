@@ -4,84 +4,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پنل مدیریت طلوع آفتاب</title>
+<meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت | طلوع آفتاب</title>
+
 <style>
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 25px;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f0f4f8;
+ color:#18314d;
+ font-family:Tahoma,Arial,sans-serif;
+ line-height:1.9;
 }
-.container {
-  max-width: 650px;
-  margin: 30px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 3px 15px #ddd;
+.wrap{max-width:1000px;margin:20px auto;padding:12px}
+.top,.card{
+ background:white;
+ border-radius:15px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:0 5px 20px #0000000d;
 }
-h2, h3 { color: #174a35; }
-input, textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+.top{
+ background:linear-gradient(120deg,#082b59,#1476bd);
+ color:white;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
 }
-button {
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 6px;
-  background: #176b45;
-  color: white;
-  cursor: pointer;
-  margin: 5px;
+h1{font-size:21px;margin:0}
+h2{font-size:19px}
+.btn{
+ border:0;
+ padding:11px 17px;
+ border-radius:9px;
+ background:#1469ae;
+ color:white;
+ font:inherit;
+ cursor:pointer;
+ margin:4px;
 }
-#logout { background: #a33; }
-#status { color: #174a35; }
-.hidden { display: none; }
+.gold{background:#d6a936;color:#142d48}
+.light{background:#eaf2fa;color:#164d7c}
+.danger{background:#a83232}
+.field{display:block;margin:13px 0}
+.field input,.field textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccd8e5;
+ border-radius:8px;
+ font:inherit;
+ margin-top:5px;
+}
+.field textarea{min-height:100px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:12px;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}
+.item{
+ border:1px solid #dce5ee;
+ border-radius:10px;
+ padding:13px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.hidden{display:none!important}
+.status{
+ padding:12px;
+ background:#fff0c9;
+ border-radius:9px;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+}
+.muted{color:#64748b;font-size:13px}
+button:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:550px){
+ .wrap{padding:9px}
+ .top{align-items:flex-start}
+ .top h1{font-size:18px}
+ .btn{padding:9px 12px}
+}
 </style>
 </head>
+
 <body>
-<div class="container">
-<h2>پنل مدیریت لیسه عالی خصوصی طلوع آفتاب</h2>
+<main class="wrap">
 
-<div id="loginBox">
-<h3>ورود مدیر</h3>
-<input type="email" id="email" placeholder="ایمیل مدیر">
-<input type="password" id="password" placeholder="رمز عبور">
-<button id="login">ورود به پنل</button>
-</div>
+<header class="top">
+ <div>
+  <h1>پنل مدیریت لیسه عالی خصوصی طلوع آفتاب</h1>
+  <div>سیستم مدیریت وب‌سایت مکتب</div>
+ </div>
+ <button id="logout" class="btn light hidden">خروج از حساب</button>
+</header>
 
-<div id="adminBox" class="hidden">
-<p>به پنل مدیریت خوش آمدید.</p>
-<button id="logout">خروج از حساب</button>
+<div id="status" class="status hidden" role="status"></div>
 
-<hr>
-<h3>ثبت اعلان جدید</h3>
-<input id="title" placeholder="عنوان اعلان">
-<textarea id="message" rows="5" placeholder="متن اعلان"></textarea>
-<button id="save">ذخیره اعلان</button>
-</div>
+<section id="login" class="card">
+ <h2>ورود مدیر</h2>
+ <form id="loginForm">
+  <label class="field">
+   ایمیل مدیر
+   <input name="email" type="email" required placeholder="ایمیل مدیر">
+  </label>
+  <label class="field">
+   رمز عبور
+   <input name="password" type="password" required placeholder="رمز عبور">
+  </label>
+  <button class="btn" type="submit">ورود به پنل مدیریت</button>
+ </form>
+</section>
 
-<p id="status"></p>
-</div>
+<section id="editor" class="hidden">
+
+ <nav class="tabs">
+  <button class="btn" data-tab="info">معلومات مکتب</button>
+  <button class="btn light" data-tab="teachers">استادان</button>
+  <button class="btn light" data-tab="news">اطلاعیه‌ها</button>
+ </nav>
+
+ <!-- معلومات مکتب -->
+ <section id="tab-info" class="card">
+  <h2>مدیریت معلومات عمومی</h2>
+
+  <label class="field">
+   نام مکتب
+   <input id="schoolName">
+  </label>
+
+  <label class="field">
+   شعار مکتب
+   <input id="tagline">
+  </label>
+
+  <label class="field">
+   عنوان صفحه نخست
+   <input id="heroTitle">
+  </label>
+
+  <label class="field">
+   توضیحات صفحه نخست
+   <textarea id="heroText"></textarea>
+  </label>
+
+  <label class="field">
+   معرفی مکتب
+   <textarea id="schoolAbout"></textarea>
+  </label>
+
+  <button id="saveInfo" class="btn gold">ذخیره معلومات مکتب</button>
+ </section>
+
+ <!-- استادان -->
+ <section id="tab-teachers" class="card hidden">
+  <h2>مدیریت استادان</h2>
+
+  <form id="teacherForm">
+   <label class="field">
+    نام استاد
+    <input id="teacherName" required>
+   </label>
+
+   <label class="field">
+    مضمون
+    <input id="teacherSubject" required>
+   </label>
+
+   <button class="btn gold" type="submit">افزودن استاد</button>
+  </form>
+
+  <h3>فهرست استادان</h3>
+  <div id="teachersList"></div>
+ </section>
+
+ <!-- اطلاعیه‌ها -->
+ <section id="tab-news" class="card hidden">
+  <h2>مدیریت اخبار و اطلاعیه‌ها</h2>
+
+  <form id="newsForm">
+   <label class="field">
+    عنوان اطلاعیه
+    <input id="newsTitle" required>
+   </label>
+
+   <label class="field">
+    متن اطلاعیه
+    <textarea id="newsBody" required></textarea>
+   </label>
+
+   <button class="btn gold" type="submit">نشر اطلاعیه</button>
+  </form>
+
+  <h3>اطلاعیه‌های نشرشده</h3>
+  <div id="newsList"></div>
+ </section>
+
+</section>
+
+<p class="muted">
+معلومات این پنل در پایگاه داده Firebase ذخیره می‌شود.
+</p>
+
+</main>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ collection,
+ getDocs,
+ addDoc,
+ deleteDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
 
@@ -91,66 +242,258 @@ const db = getFirestore(app);
 
 const ADMIN_UID = "26qMURvSydaDcK8jmytjKnRW14P2";
 
-const status = document.getElementById("status");
-const loginBox = document.getElementById("loginBox");
-const adminBox = document.getElementById("adminBox");
+const $ = id => document.getElementById(id);
 
-onAuthStateChanged(auth, user => {
-  const isAdmin = user && user.uid === ADMIN_UID;
-  loginBox.classList.toggle("hidden", !!isAdmin);
-  adminBox.classList.toggle("hidden", !isAdmin);
+function status(message){
+ $("status").textContent = message;
+ $("status").classList.remove("hidden");
+}
 
-  if (user && !isAdmin) {
-    status.textContent = "این حساب اجازه مدیریت ندارد.";
+function isAdmin(){
+ return auth.currentUser &&
+ auth.currentUser.uid === ADMIN_UID;
+}
+
+function requireAdmin(){
+ if(!isAdmin()){
+  throw new Error("اجازه مدیریت ندارید.");
+ }
+}
+
+// بررسی ورود مدیر
+onAuthStateChanged(auth, async user => {
+
+ const allowed = user && user.uid === ADMIN_UID;
+
+ $("login").classList.toggle("hidden", !!allowed);
+ $("editor").classList.toggle("hidden", !allowed);
+ $("logout").classList.toggle("hidden", !allowed);
+
+ if(user && !allowed){
+  status("این حساب اجازه مدیریت ندارد.");
+  return;
+ }
+
+ if(allowed){
+  try{
+   status("در حال دریافت معلومات...");
+   await loadInfo();
+   await loadTeachers();
+   await loadNews();
+   status("با موفقیت وارد پنل مدیریت شدید.");
+  }catch(error){
+   status("خطا در دریافت اطلاعات: " + error.message);
   }
+ }
 });
 
-document.getElementById("login").onclick = async () => {
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value
-    );
-    status.textContent = "ورود موفقانه انجام شد.";
-  } catch (error) {
-    status.textContent = "خطا در ورود: " + error.message;
-  }
-};
+// ورود مدیر
+$("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
 
-document.getElementById("logout").onclick = async () => {
+ const form = new FormData(e.target);
+ const email = form.get("email");
+ const password = form.get("password");
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  status("ورود ناموفق بود. ایمیل و رمز عبور را بررسی کنید.");
+ }
+});
+
+// خروج
+$("logout").onclick = async () => {
+ try{
   await signOut(auth);
-  status.textContent = "از حساب خارج شدید.";
+  status("از حساب خارج شدید.");
+ }catch(error){
+  status("خروج ناموفق بود.");
+ }
 };
 
-document.getElementById("save").onclick = async () => {
-  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
-    status.textContent = "اجازه ذخیره ندارید.";
-    return;
-  }
+// دریافت معلومات مکتب
+async function loadInfo(){
+ requireAdmin();
 
-  const title = document.getElementById("title").value.trim();
-  const message = document.getElementById("message").value.trim();
+ const snap = await getDoc(doc(db,"school","info"));
 
-  if (!title || !message) {
-    status.textContent = "عنوان و متن اعلان را وارد کنید.";
-    return;
-  }
+ if(snap.exists()){
+  const d = snap.data();
 
-  try {
-    await addDoc(collection(db, "school_news"), {
-      title,
-      message,
-      createdAt: serverTimestamp()
-    });
+  $("schoolName").value = d.name || "";
+  $("tagline").value = d.tagline || "";
+  $("heroTitle").value = d.heroTitle || "";
+  $("heroText").value = d.heroText || "";
+  $("schoolAbout").value = d.about || "";
+ }
+}
 
-    document.getElementById("title").value = "";
-    document.getElementById("message").value = "";
-    status.textContent = "اعلان با موفقیت ذخیره شد.";
-  } catch (error) {
-    status.textContent = "خطا در ذخیره: " + error.message;
-  }
+// ذخیره معلومات
+$("saveInfo").onclick = async () => {
+ try{
+  requireAdmin();
+
+  await setDoc(doc(db,"school","info"),{
+   name:$("schoolName").value.trim(),
+   tagline:$("tagline").value.trim(),
+   heroTitle:$("heroTitle").value.trim(),
+   heroText:$("heroText").value.trim(),
+   about:$("schoolAbout").value.trim()
+  },{merge:true});
+
+  status("معلومات مکتب با موفقیت ذخیره شد.");
+
+ }catch(error){
+  status("ذخیره معلومات ناموفق بود: " + error.message);
+ }
 };
+
+// دریافت استادان
+async function loadTeachers(){
+ requireAdmin();
+
+ const box = $("teachersList");
+ box.replaceChildren();
+
+ const snap = await getDocs(collection(db,"school_teachers"));
+
+ snap.forEach(d => {
+  const data = d.data();
+
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const name = document.createElement("strong");
+  name.textContent = data.name || "";
+
+  const subject = document.createElement("p");
+  subject.textContent = "مضمون: " + (data.subject || "");
+
+  const del = document.createElement("button");
+  del.className = "btn danger";
+  del.textContent = "حذف استاد";
+
+  del.onclick = async () => {
+   if(!confirm("آیا از حذف این استاد مطمئن هستید؟")) return;
+
+   try{
+    requireAdmin();
+    await deleteDoc(doc(db,"school_teachers",d.id));
+    await loadTeachers();
+    status("استاد حذف شد.");
+   }catch(error){
+    status("خطا در حذف استاد: " + error.message);
+   }
+  };
+
+  item.append(name,subject,del);
+  box.append(item);
+ });
+}
+
+// افزودن استاد
+$("teacherForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  requireAdmin();
+
+  await addDoc(collection(db,"school_teachers"),{
+   name:$("teacherName").value.trim(),
+   subject:$("teacherSubject").value.trim()
+  });
+
+  e.target.reset();
+  await loadTeachers();
+  status("استاد جدید افزوده شد.");
+
+ }catch(error){
+  status("افزودن استاد ناموفق بود: " + error.message);
+ }
+});
+
+// دریافت اطلاعیه‌ها
+async function loadNews(){
+ requireAdmin();
+
+ const box = $("newsList");
+ box.replaceChildren();
+
+ const snap = await getDocs(collection(db,"school_news"));
+
+ snap.forEach(d=>{
+  const data = d.data();
+
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const title = document.createElement("strong");
+  title.textContent = data.title || "";
+
+  const body = document.createElement("p");
+  body.textContent = data.body || data.message || "";
+
+  const del = document.createElement("button");
+  del.className = "btn danger";
+  del.textContent = "حذف اطلاعیه";
+
+  del.onclick = async ()=>{
+   if(!confirm("آیا این اطلاعیه حذف شود؟")) return;
+
+   try{
+    requireAdmin();
+    await deleteDoc(doc(db,"school_news",d.id));
+    await loadNews();
+    status("اطلاعیه حذف شد.");
+   }catch(error){
+    status("خطا در حذف اطلاعیه: " + error.message);
+   }
+  };
+
+  item.append(title,body,del);
+  box.append(item);
+ });
+}
+
+// نشر اطلاعیه
+$("newsForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  requireAdmin();
+
+  await addDoc(collection(db,"school_news"),{
+   title:$("newsTitle").value.trim(),
+   body:$("newsBody").value.trim(),
+   createdAt:Date.now()
+  });
+
+  e.target.reset();
+  await loadNews();
+  status("اطلاعیه با موفقیت نشر شد.");
+
+ }catch(error){
+  status("نشر اطلاعیه ناموفق بود: " + error.message);
+ }
+});
+
+// تغییر بخش‌های پنل
+document.querySelectorAll("[data-tab]").forEach(button=>{
+ button.onclick = ()=>{
+  document.querySelectorAll("[data-tab]").forEach(b=>{
+   b.classList.toggle("light",b!==button);
+  });
+
+  document.querySelectorAll("[id^='tab-']").forEach(section=>{
+   section.classList.toggle(
+    "hidden",
+    section.id !== "tab-" + button.dataset.tab
+   );
+  });
+ };
+});
+
 </script>
 </body>
 </html>

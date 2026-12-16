@@ -1,10 +1,9 @@
-// تنظیمات پروژه Firebase لیسه عالی خصوصی طلوع آفتاب
 export const firebaseConfig = {
-  apiKey: "AIzaSyBN-e5VwjVNigGrgOhoFKjCz8_OifhX2Lw",
-  authDomain: "tolo-aftab-759a8.firebaseapp.com",
-  projectId: "tolo-aftab-759a8",
-  storageBucket: "tolo-aftab-759a8.firebasestorage.app",
-  messagingSenderId: "1097091527071",
-  appId: "1:1097091527071:web:8913f4931e213bf6eb4daa",
-  measurementId: "G-VWQT6SLMC6"
+  apiKey: "AIzaSyCqTM8Wsdjz20zFESwfCf8dtUeTYtAa_5M",
+  authDomain: "tolo-aftab-85b9d.firebaseapp.com",
+  projectId: "tolo-aftab-85b9d",
+  storageBucket: "tolo-aftab-85b9d.firebasestorage.app",
+  messagingSenderId: "367746495190",
+  appId: "1:367746495190:web:3368a5f3c92007a37c4f77",
+  measurementId: "G-50PQR74QZC"
 };

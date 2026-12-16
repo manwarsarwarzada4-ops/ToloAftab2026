@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // پس از ساخت حساب مدیر، UID او را از Authentication > Users کپی کنید
+    // و به جای PASTE_ADMIN_UID قرار دهید.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_UID";
+    }
+
+    match /school/{document=**} {
+      allow read, write: if isAdmin();
+    }
+    match /school_teachers/{document=**} {
+      allow read, write: if isAdmin();
+    }
+    match /school_news/{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

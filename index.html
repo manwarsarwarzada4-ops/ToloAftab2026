@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="وب‌سایت رسمی لیسه عالی خصوصی طلوع آفتاب">
+  <title>لیسه عالی خصوصی طلوع آفتاب</title>
+  <style>
+    :root {
+      --navy: #082b59;
+      --blue: #1369b5;
+      --gold: #e0b646;
+      --ink: #18314d;
+      --muted: #64748b;
+      --paper: #fff;
+      --pale: #f3f7fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+      background: linear-gradient(rgb(238, 244, 251) 0px, rgb(248, 250, 253) 42%, rgb(238, 243, 249) 100%);
+      color: rgb(23, 49, 78);
+      line-height: 1.85;
+    }
+
+    .top {
+      background: linear-gradient(112deg, rgb(6, 27, 59) 0%, rgb(10, 60, 120) 66%, rgb(18, 101, 168) 100%);
+      color: #fff;
+      padding: 14px max(4vw, 18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: rgba(7, 38, 74, 0.19) 0px 8px 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .crest {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #fff;
+      color: var(--navy);
+      border: 3px solid var(--gold);
+      box-shadow: rgba(255, 255, 255, 0.19) 0px 0px 0px 4px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .school-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand h1 {
+      font-size: clamp(18px, 3vw, 27px);
+      letter-spacing: 0.2px;
+      margin: 0;
+    }
+
+    .brand p {
+      margin: 0;
+      color: rgb(245, 217, 142);
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tools select, select, input, textarea {
+      font: inherit;
+      border: 1px solid rgb(204, 215, 229);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      color: rgb(25, 53, 83);
+    }
+
+    .lang-label { font-size: 13px; }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgb(120, 147, 180);
+      border-radius: 9px;
+      font-size: 24px;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgb(255, 253, 249);
+      border-bottom: 1px solid rgb(227, 233, 241);
+      box-shadow: rgba(10, 42, 80, 0.08) 0px 5px 18px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 4vw;
+      gap: 4px;
+    }
+
+    .nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      transition: background 0.18s, color 0.18s, transform 0.18s;
+    }
+
+    .nav a:hover {
+      background: rgb(237, 245, 255);
+      color: rgb(7, 93, 168);
+      transform: translateY(-1px);
+    }
+
+    .nav a[aria-current="page"] {
+      background: rgb(234, 243, 255);
+      color: rgb(7, 92, 176);
+    }
+
+    .hero {
+      max-width: 1220px;
+      min-height: 420px;
+      margin: 30px auto 22px;
+      padding: 50px 6%;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgb(242, 217, 139);
+      background:
+        linear-gradient(110deg, rgba(6, 32, 74, 0.933) 0%, rgba(10, 59, 117, 0.9) 46%, rgba(11, 43, 84, 0.66) 100%),
+        url("images/school-front.jpg") center 28% / cover no-repeat;
+      box-shadow: rgba(9, 42, 77, 0.19) 0px 22px 55px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .hero-copy { max-width: 590px; }
+
+    .hero-copy .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.333);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.086);
+      color: rgb(255, 232, 162);
+      font-weight: 700;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.4;
+      margin: 16px 0;
+      color: #fff;
+    }
+
+    .hero-copy > p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: rgb(229, 240, 255);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 17px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .primary {
+      background: var(--gold);
+      color: rgb(23, 43, 68);
+    }
+
+    .light {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid rgb(217, 228, 241);
+    }
+
+    .contact-icon {
+      width: 54px;
+      height: 50px;
+      padding: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-icon svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .whatsapp-icon {
+      color: #fff;
+      background: rgb(22, 138, 75);
+      border-color: rgb(22, 138, 75);
+    }
+
+    .hero-art {
+      width: min(42%, 440px);
+      height: 320px;
+      flex: 0 0 auto;
+      border: 3px solid rgb(240, 207, 112);
+      border-radius: 25px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: rgba(0, 26, 60, 0.44) 0px 18px 45px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-building {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .hero-logo-badge {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      width: 88px;
+      height: 88px;
+      padding: 4px;
+      border: 3px solid rgb(241, 204, 96);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: rgba(6, 29, 66, 0.376) 0px 8px 25px;
+    }
+
+    .hero-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-image-caption {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: 22px 12px 12px;
+      text-align: center;
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(transparent, rgba(6, 27, 59, 0.867));
+      font-size: 15px;
+    }
+
+    .quick-grid {
+      max-width: 1180px;
+      margin: 22px auto 54px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 13px;
+    }
+
+    .quick-grid a {
+      min-height: 112px;
+      text-decoration: none;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid rgb(225, 233, 242);
+      border-radius: 15px;
+      box-shadow: rgba(24, 55, 92, 0.07) 0px 9px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.2s;
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .quick-grid a:hover {
+      transform: translateY(-4px);
+      box-shadow: rgba(23, 56, 91, 0.125) 0px 15px 28px;
+      border-color: rgb(228, 195, 95);
+    }
+
+    .quick-grid span { font-size: 27px; }
+    .quick-grid b { font-size: 14px; }
+
+    .contact-dialog {
+      width: min(92vw, 520px);
+      border: 0;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: rgba(6, 35, 75, 0.267) 0px 18px 55px;
+      color: var(--ink);
+    }
+
+    .contact-dialog::backdrop,
+    .image-lightbox::backdrop,
+    .teacher-info-dialog::backdrop {
+      background: rgba(7, 27, 50, 0.72);
+    }
+
+    .contact-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-dialog-head h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .dialog-close {
+      border: 0;
+      border-radius: 9px;
+      background: rgb(237, 243, 250);
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+
+    .contact-choice-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .contact-choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgb(246, 249, 252);
+      border: 1px solid rgb(223, 232, 242);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .contact-choice-details b,
+    .contact-choice-details span {
+      display: block;
+    }
+
+    .contact-choice-details span {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: right;
+      color: rgb(83, 103, 127);
+      font-size: 14px;
+    }
+
+    .contact-go {
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 13px;
+    }
+
+    .contact-go.whatsapp {
+      background: rgb(22, 138, 75);
+    }
+
+    .image-lightbox,
+    .teacher-info-dialog {
+      border: 0;
+      border-radius: 15px;
+      padding: 18px;
+      max-width: min(94vw, 1000px);
+      max-height: 92vh;
+      box-shadow: rgba(7, 26, 44, 0.5) 0px 18px 70px;
+    }
+
+    .image-lightbox {
+      background: rgb(16, 24, 32);
+      color: #fff;
+      text-align: center;
+    }
+
+    .image-lightbox img {
+      display: block;
+      max-width: 88vw;
+      max-height: 78vh;
+      object-fit: contain;
+      margin: 20px auto 8px;
+    }
+
+    .image-lightbox p { margin: 6px; }
+
+    .teacher-info-dialog { width: min(500px, 92vw); }
+
+    .admin-close {
+      border: 0;
+      background: rgb(238, 242, 246);
+      color: var(--navy);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .click-to-zoom { cursor: zoom-in; }
+
+    footer {
+      text-align: center;
+      background: linear-gradient(110deg, rgb(6, 27, 59), rgb(12, 73, 136));
+      color: #fff;
+      padding: 35px 18px;
+      border-top: 4px solid var(--gold);
+    }
+
+    footer p {
+      color: rgb(226, 237, 250);
+      margin: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav { justify-content: flex-start; }
+      .nav a { font-size: 12px; padding: 7px; }
+      .hero { margin: 15px; }
+    }
+
+    @media (max-width: 850px) {
+      .hero { margin: 18px; padding: 34px 5%; min-height: 360px; }
+      .hero-art { height: 270px; }
+    }
+
+    @media (max-width: 650px) {
+      .lang-label { display: none; }
+      .menu-toggle { display: block; }
+      .nav {
+        display: none;
+        position: relative;
+        top: auto;
+        flex-direction: column;
+        padding: 8px 15px;
+      }
+      .nav.open { display: flex; }
+      .nav a { font-size: 14px; }
+    }
+
+    @media (max-width: 600px) {
+      html, body { max-width: 100%; overflow-x: hidden; }
+      body { font-size: 15px; line-height: 1.75; }
+      .top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        padding: 12px 14px;
+      }
+      .brand {
+        min-width: 0;
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+      }
+      .brand > div:last-child { min-width: 0; }
+      .brand h1 { font-size: 18px; line-height: 1.5; overflow-wrap: break-word; }
+      .brand p { font-size: 12px; line-height: 1.5; }
+      .crest { width: 56px; height: 56px; flex: 0 0 56px; }
+      .tools {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .tools select { max-width: 100px; }
+      .menu-toggle { min-height: 42px; white-space: nowrap; font-size: 13px; }
+      .hero {
+        width: auto;
+        margin: 14px 12px;
+        padding: 24px 16px;
+        border-radius: 19px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+        min-height: 0;
+      }
+      .hero-copy { max-width: none; text-align: center; min-width: 0; }
+      .hero-copy .eyebrow { font-size: 12px; line-height: 1.7; white-space: normal; }
+      .hero-copy h2 {
+        font-size: clamp(23px, 7vw, 29px);
+        line-height: 1.55;
+        margin: 13px 0;
+        overflow-wrap: break-word;
+      }
+      .hero-copy > p {
+        font-size: 15px;
+        line-height: 1.9;
+        margin: 0 0 12px;
+        overflow-wrap: break-word;
+      }
+      .actions { justify-content: center; }
+      .hero-art { width: 100%; max-width: none; height: 220px; }
+      .hero-logo-badge { width: 70px; height: 70px; }
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 0 12px;
+        margin: 18px auto 32px;
+      }
+      .quick-grid a {
+        min-width: 0;
+        min-height: 86px;
+        padding: 10px 6px;
+        text-align: center;
+        line-height: 1.55;
+      }
+      .quick-grid span { font-size: 26px; }
+      .quick-grid b { font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 380px) {
+      .top { padding-inline: 10px; }
+      .brand h1 { font-size: 16px; }
+      .tools { gap: 5px; }
+      .menu-toggle { font-size: 12px; padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="crest">
+        <img class="school-logo" src="images/school-logo.jpg" alt="لوگوی لیسه عالی خصوصی طلوع آفتاب">
+      </div>
+      <div>
+        <h1 data-i18n="school">لیسه عالی خصوصی طلوع آفتاب</h1>
+        <p data-i18n="tagline">دانش، اخلاق و روشنایی آینده</p>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="lang-label" for="language" data-i18n="language">زبان</label>
+      <select id="language" aria-label="Language">
+        <option value="fa">دری</option>
+        <option value="ps">پښتو</option>
+        <option value="en">English</option>
+      </select>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </header>
+
+  <nav id="mainNav" class="nav">
+    <a href="#home" data-i18n="home" aria-current="page">صفحه اصلی</a>
+    <a href="#about" data-i18n="about">معرفی مکتب</a>
+    <a href="#management" data-i18n="management">مدیریت</a>
+    <a href="#teachers" data-i18n="teachers">استادان</a>
+    <a href="#classes" data-i18n="classes">صنف‌ها</a>
+    <a href="#fees" data-i18n="fees">فیس‌ها</a>
+    <a href="#admission" data-i18n="admission">ثبت‌نام</a>
+    <a href="#facilities" data-i18n="facilities">امکانات</a>
+    <a href="#contact" data-i18n="contact">تماس با ما</a>
+    <a href="#aboutme" data-i18n="aboutMe">دربارهٔ من</a>
+    <a href="#rules" data-i18n="rules">قوانین مکتب</a>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="welcome">به وب‌سایت رسمی ما خوش آمدید</span>
+        <h2 data-i18n="heroTitle">آینده روشن با آموزش باکیفیت آغاز می‌شود</h2>
+        <p data-i18n="heroText">لیسه عالی خصوصی طلوع آفتاب با تمرکز بر دانش، اخلاق و پرورش استعدادهای دانش‌آموزان فعالیت می‌کند.</p>
+        <div class="actions">
+          <button class="btn primary contact-icon" type="button" id="callSchool" aria-label="تماس با مکتب" title="تماس با مکتب">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.19 2.45.56 3.57a1 1 0 01-.25 1.02l-2.19 2.2z"></path>
+            </svg>
+          </button>
+          <button class="btn light contact-icon whatsapp-icon" type="button" id="whatsappSchool" aria-label="واتساپ مکتب" title="واتساپ مکتب">
+            <svg aria-hidden="true" viewBox="0 0 32 32">
+              <path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.7.7 5.3 2.1 7.5L.5 31.5l8.2-2.1c2.2 1.3 4.7 2 7.3 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 28.2c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.2-1.9-1.8-4.1-1.8-6.4C3.4 9 9 3.4 16 3.4S28.6 9 28.6 16 23 28.8 16 28.8zm6.9-9.4c-.4-.2-2.3-1.1-2.7-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.3-.5.3-.9.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7s-.9-2.1-1.2-2.9c-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.2 0 1.9 1.4 3.7 1.6 4 .2.3 2.7 4.1 6.4 5.7.9.4 1.6.6 2.1.8.9.3 1.8.3 2.4.2.7-.1 2.3-.9 2.7-1.8.3-.9.3-1.7.2-1.8 0-.2-.3-.3-.7-.5z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-building click-to-zoom" src="images/school-front.jpg" alt="نمای بیرونی لیسه عالی خصوصی طلوع آفتاب">
+        <div class="hero-logo-badge">
+          <img class="click-to-zoom" src="images/school-logo.jpg" alt="لوگوی لیسه عالی خصوصی طلوع آفتاب">
+        </div>
+        <span class="hero-image-caption">لیسه عالی خصوصی طلوع آفتاب</span>
+      </div>
+    </section>
+
+    <dialog id="contactDialog" class="contact-dialog" aria-labelledby="contactDialogTitle">
+      <div class="contact-dialog-head">
+        <h3 id="contactDialogTitle">انتخاب شخص برای تماس</h3>
+        <button type="button" class="dialog-close" id="closeContactDialog" aria-label="بستن">×</button>
+      </div>
+      <p id="contactDialogHint">شخص مورد نظر را انتخاب کنید.</p>
+      <div id="contactChoices" class="contact-choice-list"></div>
+    </dialog>
+
+    <section class="quick-grid" aria-label="منوی سریع">
+      <a href="#about"><span>🏫</span><b data-i18n="about">معرفی مکتب</b></a>
+      <a href="#management"><span>👩‍🏫</span><b data-i18n="management">مدیریت</b></a>
+      <a href="#teachers"><span>🧑‍🏫</span><b data-i18n="teachers">استادان</b></a>
+      <a href="#classes"><span>📚</span><b data-i18n="classes">صنف‌ها</b></a>
+      <a href="#fees"><span>💰</span><b data-i18n="fees">فیس‌ها</b></a>
+      <a href="#admission"><span>📝</span><b data-i18n="admission">ثبت‌نام</b></a>
+      <a href="#facilities"><span>🔬</span><b data-i18n="facilities">امکانات</b></a>
+      <a href="#contact"><span>📍</span><b data-i18n="contact">تماس با ما</b></a>
+      <a href="#aboutme"><span>👨‍💻</span><b data-i18n="aboutMe">دربارهٔ من</b></a>
+      <a href="#rules"><span>📋</span><b data-i18n="rules">قوانین مکتب</b></a>
+    </section>
+  </main>
+
+  <section id="about" class="quick-grid"><div><h2>معرفی مکتب</h2><p id="schoolAboutPublic">لیسه عالی خصوصی طلوع آفتاب؛ محیطی برای آموزش، رشد و پرورش استعدادها.</p></div></section>
+  <section id="management" class="quick-grid"><div><h2>مدیریت</h2><p>با مدیریت و برنامه‌ریزی آموزشی، برای پیشرفت دانش‌آموزان تلاش می‌کنیم.</p></div></section>
+  <section id="teachers" class="quick-grid"><div><h2>استادان</h2><div id="publicTeachers">معلومات استادان به‌زودی درج می‌شود.</div></div></section>
+  <section id="classes" class="quick-grid"><div><h2>صنف‌ها</h2><p>معلومات صنف‌ها از سوی مدیریت مکتب تکمیل می‌شود.</p></div></section>
+  <section id="fees" class="quick-grid"><div><h2>فیس‌ها</h2><p>برای دریافت معلومات دقیق فیس‌ها با اداره مکتب تماس بگیرید.</p></div></section>
+  <section id="admission" class="quick-grid"><div><h2>ثبت‌نام</h2><p>برای ثبت‌نام و شرایط پذیرش با اداره مکتب تماس بگیرید.</p></div></section>
+  <section id="facilities" class="quick-grid"><div><h2>امکانات</h2><p>معلومات امکانات آموزشی مکتب به‌زودی اضافه می‌شود.</p></div></section>
+  <section id="contact" class="quick-grid"><div><h2>تماس با ما</h2><p>برای تماس، از دکمه‌های تماس و واتساپ در صفحه نخست استفاده کنید.</p></div></section>
+  <section id="aboutme" class="quick-grid"><div><h2>دربارهٔ من</h2><p>لیسه عالی خصوصی طلوع آفتاب</p></div></section>
+  <section id="rules" class="quick-grid"><div><h2>قوانین مکتب</h2><p>رعایت نظم، احترام متقابل و پابندی به برنامه‌های درسی از اصول مکتب است.</p></div></section>
+  <section id="announcements" class="quick-grid"><div><h2>اطلاعیه‌ها و خبرها</h2><div id="publicNews">اطلاعیه‌ای ثبت نشده است.</div></div></section>
+  <footer>
+    <b data-i18n="school">لیسه عالی خصوصی طلوع آفتاب</b>
+    <p data-i18n="footer">دانش، اخلاق و روشنایی آینده</p>
+    <small>© ۱۴۰۵</small>
+  </footer>
+
+  <dialog id="imageLightbox" class="image-lightbox">
+    <button id="closeLightbox" class="admin-close" type="button" aria-label="بستن">×</button>
+    <img id="lightboxImage" alt="عکس بزرگ‌شده">
+    <p id="lightboxCaption"></p>
+  </dialog>
+
+  <dialog id="teacherInfoDialog" class="teacher-info-dialog">
+    <button id="closeTeacherInfo" class="admin-close" type="button" aria-label="بستن">×</button>
+    <div id="teacherInfoContent"></div>
+  </dialog>
+
+  <script>
+    const CONTACTS = [
+      { name: "مدیریت عمومی", phone: "+93700000001", whatsapp: "93700000001" },
+      { name: "بخش ثبت‌نام", phone: "+93700000002", whatsapp: "93700000002" }
+    ];
+
+    const TRANSLATIONS = {
+      fa: {
+        dir: "rtl",
+        school: "لیسه عالی خصوصی طلوع آفتاب",
+        tagline: "دانش، اخلاق و روشنایی آینده",
+        language: "زبان",
+        home: "صفحه اصلی",
+        about: "معرفی مکتب",
+        management: "مدیریت",
+        teachers: "استادان",
+        classes: "صنف‌ها",
+        fees: "فیس‌ها",
+        admission: "ثبت‌نام",
+        facilities: "امکانات",
+        contact: "تماس با ما",
+        aboutMe: "دربارهٔ من",
+        rules: "قوانین مکتب",
+        welcome: "به وب‌سایت رسمی ما خوش آمدید",
+        heroTitle: "آینده روشن با آموزش باکیفیت آغاز می‌شود",
+        heroText: "لیسه عالی خصوصی طلوع آفتاب با تمرکز بر دانش، اخلاق و پرورش استعدادهای دانش‌آموزان فعالیت می‌کند.",
+        footer: "دانش، اخلاق و روشنایی آینده"
+      },
+      ps: {
+        dir: "rtl",
+        school: "ستاسو د ښوونځي نوم",
+        tagline: "ستاسو لنډ شعار",
+        language: "ژبه",
+        home: "اصلي پاڼه",
+        about: "د ښوونځي پېژندنه",
+        management: "مدیریت",
+        teachers: "استادان",
+        classes: "ټولګي",
+        fees: "فیسونه",
+        admission: "نوم لیکنه",
+        facilities: "اسانتیاوې",
+        contact: "اړیکه",
+        aboutMe: "زما په اړه",
+        rules: "د ښوونځي اصول",
+        welcome: "ستاسو د ښه راغلاست متن",
+        heroTitle: "د لومړۍ پاڼې اصلي سرلیک",
+        heroText: "د خپل ښوونځي، موخو او ښوونیزو خدمتونو لنډه تشریح.",
+        footer: "ستاسو لنډ شعار"
+      },
+      en: {
+        dir: "ltr",
+        school: "Your School Name",
+        tagline: "Your short tagline",
+        language: "Language",
+        home: "Home",
+        about: "About",
+        management: "Management",
+        teachers: "Teachers",
+        classes: "Classes",
+        fees: "Fees",
+        admission: "Admission",
+        facilities: "Facilities",
+        contact: "Contact",
+        aboutMe: "About Me",
+        rules: "School Rules",
+        welcome: "Your welcome text",
+        heroTitle: "Your Main Hero Heading",
+        heroText: "Short description about your school, goals, and programs.",
+        footer: "Your short tagline"
+      }
+    };
+
+    const langSelect = document.getElementById("language");
+    langSelect.addEventListener("change", () => {
+      const lang = TRANSLATIONS[langSelect.value] || TRANSLATIONS.fa;
+      document.documentElement.lang = langSelect.value;
+      document.documentElement.dir = lang.dir;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (lang[key]) el.textContent = lang[key];
+      });
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    const contactDialog = document.getElementById("contactDialog");
+    const contactDialogTitle = document.getElementById("contactDialogTitle");
+    const contactChoices = document.getElementById("contactChoices");
+
+    function openContactDialog(mode) {
+      contactDialogTitle.textContent = mode === "whatsapp" ? "انتخاب شخص برای واتساپ" : "انتخاب شخص برای تماس";
+      contactChoices.innerHTML = "";
+      CONTACTS.forEach((c) => {
+        const row = document.createElement("div");
+        row.className = "contact-choice";
+        const href = mode === "whatsapp" ? "https://wa.me/" + c.whatsapp : "tel:" + c.phone;
+        const cls = mode === "whatsapp" ? "btn contact-go whatsapp" : "btn contact-go";
+        const label = mode === "whatsapp" ? "واتساپ" : "تماس";
+        row.innerHTML =
+          '<div class="contact-choice-details"><b>' + c.name + '</b><span>' + c.phone + '</span></div>' +
+          '<a class="' + cls + '" href="' + href + '" target="' + (mode === "whatsapp" ? "_blank" : "_self") + '" rel="noopener">' + label + '</a>';
+        contactChoices.appendChild(row);
+      });
+      contactDialog.showModal();
+    }
+
+    document.getElementById("callSchool").addEventListener("click", () => openContactDialog("call"));
+    document.getElementById("whatsappSchool").addEventListener("click", () => openContactDialog("whatsapp"));
+    document.getElementById("closeContactDialog").addEventListener("click", () => contactDialog.close());
+
+    const lightbox = document.getElementById("imageLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    document.querySelectorAll(".click-to-zoom").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImage.src = img.src;
+        lightboxCaption.textContent = img.alt;
+        lightbox.showModal();
+      });
+    });
+    document.getElementById("closeLightbox").addEventListener("click", () => lightbox.close());
+    document.getElementById("closeTeacherInfo").addEventListener("click", () => {
+      document.getElementById("teacherInfoDialog").close();
+    });
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+    try {
+      const db = getFirestore(initializeApp(firebaseConfig));
+      const info = await getDoc(doc(db, "school", "info"));
+      if (info.exists()) {
+        const d = info.data();
+        if (d.name) document.querySelectorAll('[data-i18n="school"]').forEach(x => x.textContent = d.name);
+        if (d.about) document.getElementById("schoolAboutPublic").textContent = d.about;
+        if (d.tagline) document.querySelectorAll('[data-i18n="tagline"],[data-i18n="footer"]').forEach(x => x.textContent = d.tagline);
+        if (d.heroTitle) document.querySelector('[data-i18n="heroTitle"]').textContent = d.heroTitle;
+        if (d.heroText) document.querySelector('[data-i18n="heroText"]').textContent = d.heroText;
+      }
+      const news = await getDocs(collection(db, "school_news"));
+      const newsBox = document.getElementById("publicNews");
+      newsBox.textContent = "";
+      news.forEach(snap => {
+        const d = snap.data(), article = document.createElement("article");
+        const h = document.createElement("h3"); h.textContent = d.title || "";
+        const p = document.createElement("p"); p.textContent = d.body || "";
+        article.append(h,p); newsBox.append(article);
+      });
+      const teachers = await getDocs(collection(db, "school_teachers"));
+      const teacherBox = document.getElementById("publicTeachers");
+      teacherBox.textContent = "";
+      teachers.forEach(snap => {
+        const d=snap.data(), item=document.createElement("p");
+        item.textContent=(d.name || "") + (d.subject ? " — " + d.subject : "");
+        teacherBox.append(item);
+      });
+    } catch (e) { console.info("Firebase هنوز پیکربندی نشده است."); }
+  </script>
+</body>
+</html>

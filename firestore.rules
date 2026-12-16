@@ -1,21 +1,25 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // پس از ساخت حساب مدیر، UID او را از Authentication > Users کپی کنید
-    // و به جای PASTE_ADMIN_UID قرار دهید.
     function isAdmin() {
       return request.auth != null
-        && request.auth.uid == "PASTE_ADMIN_UID";
+        && request.auth.uid == "MjkCCZqNiuffZvGyHXkVa2nxBqY2";
     }
 
+    // اطلاعات عمومی سایت برای همه قابل مشاهده است؛ فقط مدیر می‌تواند تغییر دهد.
     match /school/{document=**} {
-      allow read, write: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
     }
+
     match /school_teachers/{document=**} {
-      allow read, write: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
     }
+
     match /school_news/{document=**} {
-      allow read, write: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
     }
   }
 }

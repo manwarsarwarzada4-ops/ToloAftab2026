@@ -673,6 +673,7 @@ async function uploadSchoolImage(inputId, buttonId, fieldName) {
     $(inputId).value = "";
   } catch (error) {
     status("خطا در آپلود عکس: " + error.message);
+    alert("خطا در آپلود عکس: " + error.message);
   } finally {
     button.disabled = false;
   }

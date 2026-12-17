@@ -820,6 +820,11 @@
     });
   </script>
   <style>
+    #publicTeachers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:100%}
+    .teacher-public-card{background:#fff;border:1px solid #e0e8f1;border-radius:15px;padding:16px;box-shadow:0 5px 18px #0000000d;overflow-wrap:anywhere}
+    .teacher-public-card h3{color:#082b59;margin:8px 0}
+    .teacher-public-card p{margin:5px 0}
+    .teacher-public-photo{width:100%;height:210px;object-fit:cover;border-radius:11px;cursor:zoom-in}
     .school-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
     .school-photo-gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 3px 12px #0002;cursor:pointer}
   </style>
@@ -911,8 +916,44 @@
       }
       snapshot.forEach((teacher) => {
         const d = teacher.data();
-        const item = document.createElement("p");
-        item.textContent = (d.name || "") + (d.subject ? " — " + d.subject : "");
+        const item = document.createElement("article");
+        item.className = "teacher-public-card";
+
+        if (d.photoUrl) {
+          const photo = document.createElement("img");
+          photo.src = d.photoUrl;
+          photo.alt = d.name || "عکس استاد";
+          photo.loading = "lazy";
+          photo.className = "teacher-public-photo click-to-zoom";
+          photo.addEventListener("click", () => {
+            document.getElementById("lightboxImage").src = d.photoUrl;
+            document.getElementById("lightboxCaption").textContent = d.name || "عکس استاد";
+            document.getElementById("imageLightbox").showModal();
+          });
+          item.append(photo);
+        }
+
+        const name = document.createElement("h3");
+        name.textContent = d.name || "";
+        item.append(name);
+
+        const details = [
+          ["مضمون", d.subject],
+          ["تحصیلات و تخصص", d.qualification],
+          ["تجربه کاری", d.experience]
+        ];
+        details.forEach(([label, value]) => {
+          if (!value) return;
+          const p = document.createElement("p");
+          p.textContent = label + ": " + value;
+          item.append(p);
+        });
+
+        if (d.bio) {
+          const bio = document.createElement("p");
+          bio.textContent = d.bio;
+          item.append(bio);
+        }
         teacherBox.append(item);
       });
     }, (error) => console.error("خطا در دریافت زنده استادان:", error));

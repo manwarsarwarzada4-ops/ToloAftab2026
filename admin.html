@@ -561,7 +561,7 @@ $("teacherForm").addEventListener("submit",async e=>{
    if (!photoFile.type.startsWith("image/")) throw new Error("فایل عکس معتبر نیست.");
    if (photoFile.size > 10 * 1024 * 1024) throw new Error("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد.");
    status("در حال آپلود عکس استاد...");
-   const uploaded = await uploadToImageKit(photoFile, "/tolo-aftab/teachers");
+   const uploaded = await uploadToImageKit(photoFile, "/tolo-aftab");
    photoUrl = uploaded.url;
   }
 

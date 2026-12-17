@@ -252,17 +252,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <h2>مدیریت استادان</h2>
 
   <form id="teacherForm">
-   <label class="field">
-    نام استاد
+   <label class="field">نام استاد
     <input id="teacherName" required>
    </label>
-
-   <label class="field">
-    مضمون
+   <label class="field">مضمون یا وظیفه
     <input id="teacherSubject" required>
    </label>
-
-   <button class="btn gold" type="submit">افزودن استاد</button>
+   <label class="field">درجه تحصیل و تخصص
+    <input id="teacherQualification" placeholder="مثلاً لیسانس تعلیم و تربیه">
+   </label>
+   <label class="field">تجربه کاری
+    <input id="teacherExperience" placeholder="مثلاً ۸ سال تدریس">
+   </label>
+   <label class="field">معلومات و معرفی استاد
+    <textarea id="teacherBio" placeholder="معرفی کوتاه، مهارت‌ها و سوابق استاد"></textarea>
+   </label>
+   <label class="field">عکس استاد
+    <input id="teacherPhoto" type="file" accept="image/*">
+   </label>
+   <button class="btn gold" type="submit">ذخیره معلومات استاد</button>
   </form>
 
   <h3>فهرست استادان</h3>
@@ -495,11 +503,28 @@ async function loadTeachers(){
   const item = document.createElement("div");
   item.className = "item";
 
+  if (data.photoUrl) {
+   const photo = document.createElement("img");
+   photo.src = data.photoUrl;
+   photo.alt = data.name || "عکس استاد";
+   photo.style.cssText = "width:100px;height:100px;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px";
+   item.append(photo);
+  }
+
   const name = document.createElement("strong");
   name.textContent = data.name || "";
 
   const subject = document.createElement("p");
   subject.textContent = "مضمون: " + (data.subject || "");
+
+  const qualification = document.createElement("p");
+  qualification.textContent = "تحصیلات و تخصص: " + (data.qualification || "");
+
+  const experience = document.createElement("p");
+  experience.textContent = "تجربه: " + (data.experience || "");
+
+  const bio = document.createElement("p");
+  bio.textContent = data.bio || "";
 
   const del = document.createElement("button");
   del.className = "btn danger";
@@ -518,7 +543,7 @@ async function loadTeachers(){
    }
   };
 
-  item.append(name,subject,del);
+  item.append(name,subject,qualification,experience,bio,del);
   box.append(item);
  });
 }
@@ -530,14 +555,29 @@ $("teacherForm").addEventListener("submit",async e=>{
  try{
   requireAdmin();
 
+  const photoFile = $("teacherPhoto").files[0];
+  let photoUrl = "";
+  if (photoFile) {
+   if (!photoFile.type.startsWith("image/")) throw new Error("فایل عکس معتبر نیست.");
+   if (photoFile.size > 10 * 1024 * 1024) throw new Error("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد.");
+   status("در حال آپلود عکس استاد...");
+   const uploaded = await uploadToImageKit(photoFile, "/tolo-aftab/teachers");
+   photoUrl = uploaded.url;
+  }
+
   await addDoc(collection(db,"school_teachers"),{
    name:$("teacherName").value.trim(),
-   subject:$("teacherSubject").value.trim()
+   subject:$("teacherSubject").value.trim(),
+   qualification:$("teacherQualification").value.trim(),
+   experience:$("teacherExperience").value.trim(),
+   bio:$("teacherBio").value.trim(),
+   photoUrl,
+   createdAt: Date.now()
   });
 
   e.target.reset();
   await loadTeachers();
-  status("استاد جدید افزوده شد.");
+  status("معلومات و عکس استاد با موفقیت ذخیره شد.");
 
  }catch(error){
   status("افزودن استاد ناموفق بود: " + error.message);

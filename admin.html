@@ -124,7 +124,64 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <button class="btn" data-tab="info">معلومات مکتب</button>
   <button class="btn light" data-tab="teachers">استادان</button>
   <button class="btn light" data-tab="news">اطلاعیه‌ها</button>
+  <button class="btn light" data-tab="details">معلومات تکمیلی مکتب</button>
  </nav>
+
+ <section id="tab-details" class="card hidden">
+  <h2>مدیریت معلومات تکمیلی مکتب</h2>
+  <p class="muted">معلوماتی را که در وب‌سایت نمایش داده می‌شود در بخش‌های زیر وارد کنید و ذخیره نمایید.</p>
+  <label class="field">
+   صنف‌ها
+   <textarea id="classesInfo" placeholder="صنف‌های موجود، رشته‌ها و معلومات هر صنف را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   فیس‌ها
+   <textarea id="feesInfo" placeholder="فیس هر صنف، فیس ثبت‌نام و توضیحات پرداخت را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   تایم‌های مکتب
+   <textarea id="timetableInfo" placeholder="ساعت شروع، ختم، تقسیم اوقات و روزهای درسی را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   آدرس مکتب
+   <textarea id="addressInfo" placeholder="آدرس کامل مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   شماره‌های تماس
+   <textarea id="phoneInfo" placeholder="شماره تماس، واتساپ و شماره‌های ضروری را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   معلومات مدیر و مؤسس
+   <textarea id="managementInfo" placeholder="نام و معرفی مدیر، مؤسس و مسئولان مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   امکانات مکتب
+   <textarea id="facilitiesInfo" placeholder="کتابخانه، لابراتوار، کمپیوتر، صنف‌ها و سایر امکانات را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   قوانین مکتب
+   <textarea id="rulesInfo" placeholder="قوانین، حاضری، نظم، لباس و مقررات مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   معلومات دربارهٔ من
+   <textarea id="aboutMeInfo" placeholder="معرفی کوتاه خودتان و مسئولیت‌تان در مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   معلومات تماس با ما
+   <textarea id="contactInfo" placeholder="راه‌های تماس، ایمیل، موقعیت و ساعات پاسخ‌گویی را بنویسید."></textarea>
+  </label>
+
+  <button id="saveDetails" class="btn gold">ذخیره معلومات تکمیلی</button>
+ </section>
 
  <!-- معلومات مکتب -->
  <section id="tab-info" class="card">
@@ -278,6 +335,7 @@ onAuthStateChanged(auth, async user => {
   try{
    status("در حال دریافت معلومات...");
    await loadInfo();
+   await loadDetails();
    await loadTeachers();
    await loadNews();
    status("با موفقیت وارد پنل مدیریت شدید.");
@@ -328,6 +386,47 @@ async function loadInfo(){
   $("schoolAbout").value = d.about || "";
  }
 }
+
+// دریافت معلومات تکمیلی مکتب
+async function loadDetails(){
+ requireAdmin();
+ const snap = await getDoc(doc(db,"school","details"));
+ if(snap.exists()){
+  const data = snap.data();
+  $("classesInfo").value = data.classesInfo || "";
+  $("feesInfo").value = data.feesInfo || "";
+  $("timetableInfo").value = data.timetableInfo || "";
+  $("addressInfo").value = data.addressInfo || "";
+  $("phoneInfo").value = data.phoneInfo || "";
+  $("managementInfo").value = data.managementInfo || "";
+  $("facilitiesInfo").value = data.facilitiesInfo || "";
+  $("rulesInfo").value = data.rulesInfo || "";
+  $("aboutMeInfo").value = data.aboutMeInfo || "";
+  $("contactInfo").value = data.contactInfo || "";
+ }
+}
+
+// ذخیره معلومات تکمیلی مکتب
+$("saveDetails").onclick = async () => {
+ try{
+  requireAdmin();
+  await setDoc(doc(db,"school","details"),{
+   classesInfo: $("classesInfo").value.trim(),
+   feesInfo: $("feesInfo").value.trim(),
+   timetableInfo: $("timetableInfo").value.trim(),
+   addressInfo: $("addressInfo").value.trim(),
+   phoneInfo: $("phoneInfo").value.trim(),
+   managementInfo: $("managementInfo").value.trim(),
+   facilitiesInfo: $("facilitiesInfo").value.trim(),
+   rulesInfo: $("rulesInfo").value.trim(),
+   aboutMeInfo: $("aboutMeInfo").value.trim(),
+   contactInfo: $("contactInfo").value.trim()
+  },{merge:true});
+  status("معلومات تکمیلی مکتب با موفقیت ذخیره شد.");
+ }catch(error){
+  status("ذخیره معلومات تکمیلی ناموفق بود: " + error.message);
+ }
+};
 
 // ذخیره معلومات
 $("saveInfo").onclick = async () => {

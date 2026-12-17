@@ -866,6 +866,16 @@
       }
     }, (error) => console.error("خطا در دریافت زنده جزئیات مکتب:", error));
 
+    // نمایش زنده عکس‌هایی که از پنل مدیریت آپلود می‌شوند.
+    onSnapshot(doc(db, "school", "media"), (snap) => {
+      if (!snap.exists()) return;
+      const media = snap.data();
+      const logo = document.querySelector(".hero-logo-badge img");
+      const front = document.querySelector(".hero-building");
+      if (media.schoolLogoUrl && logo) logo.src = media.schoolLogoUrl;
+      if (media.schoolFrontUrl && front) front.src = media.schoolFrontUrl;
+    }, (error) => console.error("خطا در دریافت عکس‌های مکتب:", error));
+
     // هر استاد تازه یا حذف‌شده فوراً در صفحه اصلی منعکس می‌شود.
     onSnapshot(collection(db, "school_teachers"), (snapshot) => {
       const teacherBox = document.getElementById("publicTeachers");
@@ -901,6 +911,6 @@
         newsBox.append(article);
       });
     }, (error) => console.error("خطا در دریافت زنده اطلاعیه‌ها:", error));
-  </script>t>
+  </script>
 </body>
 </html>

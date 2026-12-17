@@ -602,6 +602,7 @@
     <a href="#teachers" data-i18n="teachers">استادان</a>
     <a href="#classes" data-i18n="classes">صنف‌ها</a>
     <a href="#fees" data-i18n="fees">فیس‌ها</a>
+    <a href="#timetable">تایم مکتب</a>
     <a href="#admission" data-i18n="admission">ثبت‌نام</a>
     <a href="#facilities" data-i18n="facilities">امکانات</a>
     <a href="#contact" data-i18n="contact">تماس با ما</a>
@@ -661,15 +662,16 @@
   </main>
 
   <section id="about" class="quick-grid"><div><h2>معرفی مکتب</h2><p id="schoolAboutPublic">لیسه عالی خصوصی طلوع آفتاب؛ محیطی برای آموزش، رشد و پرورش استعدادها.</p></div></section>
-  <section id="management" class="quick-grid"><div><h2>مدیریت</h2><p>با مدیریت و برنامه‌ریزی آموزشی، برای پیشرفت دانش‌آموزان تلاش می‌کنیم.</p></div></section>
+  <section id="management" class="quick-grid"><div><h2>مدیر و مؤسس مکتب</h2><p id="managementPublic">با مدیریت و برنامه‌ریزی آموزشی، برای پیشرفت دانش‌آموزان تلاش می‌کنیم.</p></div></section>
   <section id="teachers" class="quick-grid"><div><h2>استادان</h2><div id="publicTeachers">معلومات استادان به‌زودی درج می‌شود.</div></div></section>
-  <section id="classes" class="quick-grid"><div><h2>صنف‌ها</h2><p>معلومات صنف‌ها از سوی مدیریت مکتب تکمیل می‌شود.</p></div></section>
-  <section id="fees" class="quick-grid"><div><h2>فیس‌ها</h2><p>برای دریافت معلومات دقیق فیس‌ها با اداره مکتب تماس بگیرید.</p></div></section>
+  <section id="classes" class="quick-grid"><div><h2>صنف‌ها</h2><p id="classesPublic">معلومات صنف‌ها از سوی مدیریت مکتب تکمیل می‌شود.</p></div></section>
+  <section id="timetable" class="quick-grid"><div><h2>تایم‌های مکتب</h2><p id="timetablePublic">تقسیم اوقات مکتب از سوی مدیریت تکمیل می‌شود.</p></div></section>
+  <section id="fees" class="quick-grid"><div><h2>فیس‌ها</h2><p id="feesPublic">برای دریافت معلومات دقیق فیس‌ها با اداره مکتب تماس بگیرید.</p></div></section>
   <section id="admission" class="quick-grid"><div><h2>ثبت‌نام</h2><p>برای ثبت‌نام و شرایط پذیرش با اداره مکتب تماس بگیرید.</p></div></section>
-  <section id="facilities" class="quick-grid"><div><h2>امکانات</h2><p>معلومات امکانات آموزشی مکتب به‌زودی اضافه می‌شود.</p></div></section>
-  <section id="contact" class="quick-grid"><div><h2>تماس با ما</h2><p>برای تماس، از دکمه‌های تماس و واتساپ در صفحه نخست استفاده کنید.</p></div></section>
-  <section id="aboutme" class="quick-grid"><div><h2>دربارهٔ من</h2><p>لیسه عالی خصوصی طلوع آفتاب</p></div></section>
-  <section id="rules" class="quick-grid"><div><h2>قوانین مکتب</h2><p>رعایت نظم، احترام متقابل و پابندی به برنامه‌های درسی از اصول مکتب است.</p></div></section>
+  <section id="facilities" class="quick-grid"><div><h2>امکانات</h2><p id="facilitiesPublic">معلومات امکانات آموزشی مکتب به‌زودی اضافه می‌شود.</p></div></section>
+  <section id="contact" class="quick-grid"><div><h2>تماس با ما</h2><p id="contactPublic">برای تماس، از دکمه‌های تماس و واتساپ در صفحه نخست استفاده کنید.</p><p id="addressPublic"></p><p id="phonePublic"></p></div></section>
+  <section id="aboutme" class="quick-grid"><div><h2>دربارهٔ من</h2><p id="aboutMePublic">لیسه عالی خصوصی طلوع آفتاب</p></div></section>
+  <section id="rules" class="quick-grid"><div><h2>قوانین مکتب</h2><p id="rulesPublic">رعایت نظم، احترام متقابل و پابندی به برنامه‌های درسی از اصول مکتب است.</p></div></section>
   <section id="announcements" class="quick-grid"><div><h2>اطلاعیه‌ها و خبرها</h2><div id="publicNews">اطلاعیه‌ای ثبت نشده است.</div></div></section>
   <footer>
     <b data-i18n="school">لیسه عالی خصوصی طلوع آفتاب</b>
@@ -689,9 +691,8 @@
   </dialog>
 
   <script>
-    const CONTACTS = [
-      { name: "مدیریت عمومی", phone: "+93700000001", whatsapp: "93700000001" },
-      { name: "بخش ثبت‌نام", phone: "+93700000002", whatsapp: "93700000002" }
+    let CONTACTS = [
+      { name: "مدیریت عمومی", phone: "", whatsapp: "" }
     ];
 
     const TRANSLATIONS = {
@@ -832,6 +833,33 @@
         if (d.tagline) document.querySelectorAll('[data-i18n="tagline"],[data-i18n="footer"]').forEach(x => x.textContent = d.tagline);
         if (d.heroTitle) document.querySelector('[data-i18n="heroTitle"]').textContent = d.heroTitle;
         if (d.heroText) document.querySelector('[data-i18n="heroText"]').textContent = d.heroText;
+      }
+      const detailsSnap = await getDoc(doc(db, "school", "details"));
+      if (detailsSnap.exists()) {
+        const d = detailsSnap.data();
+        const publicFields = {
+          managementInfo: "managementPublic",
+          classesInfo: "classesPublic",
+          feesInfo: "feesPublic",
+          timetableInfo: "timetablePublic",
+          facilitiesInfo: "facilitiesPublic",
+          rulesInfo: "rulesPublic",
+          aboutMeInfo: "aboutMePublic",
+          contactInfo: "contactPublic",
+          addressInfo: "addressPublic",
+          phoneInfo: "phonePublic"
+        };
+        Object.entries(publicFields).forEach(([field, elementId]) => {
+          const el = document.getElementById(elementId);
+          if (el && d[field]) el.textContent = d[field];
+        });
+        if (d.phoneInfo) {
+          const match = d.phoneInfo.match(/[+0-9۰-۹٠-٩][0-9۰-۹٠-٩ ()-]{5,}/);
+          if (match) {
+            const digits = match[0].replace(/[^0-9]/g, "");
+            CONTACTS = [{name:"مدیریت مکتب",phone:"+"+digits,whatsapp:digits}];
+          }
+        }
       }
       const news = await getDocs(collection(db, "school_news"));
       const newsBox = document.getElementById("publicNews");

@@ -229,6 +229,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </label>
   <button id="uploadFrontBtn" class="btn gold" type="button" onclick="alert('دکمه آپلود عکس مکتب کلیک شد.');var s=document.getElementById('status');s.textContent='دکمه آپلود عکس مکتب کلیک شد؛ در حال بررسی...';s.classList.remove('hidden');if(window.uploadSchoolImage){window.uploadSchoolImage('frontUpload','uploadFrontBtn','schoolFrontUrl')}else{ s.textContent='بخش آپلود بارگذاری نشده است. صفحه را تازه‌سازی کنید.';alert(s.textContent); }">آپلود عکس مکتب</button>
 
+  <hr>
+  <h3>آپلود عکس‌های صنف‌ها</h3>
+  <p class="muted">عکس‌های صنف‌ها را انتخاب کنید؛ پس از آپلود در صفحه اصلی نمایش داده می‌شوند.</p>
+  <label class="field">انتخاب عکس‌های صنف‌ها
+   <input id="classroomGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadClassroomGalleryBtn" class="btn gold" type="button">آپلود عکس‌های صنف‌ها</button>
+
+  <hr>
+  <h3>آپلود عکس‌های امکانات مکتب</h3>
+  <p class="muted">عکس کتابخانه، لابراتوار، کمپیوتر و دیگر امکانات را انتخاب کنید.</p>
+  <label class="field">انتخاب عکس‌های امکانات
+   <input id="facilityGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadFacilityGalleryBtn" class="btn gold" type="button">آپلود عکس‌های امکانات</button>
+
  </section>
 
  <!-- استادان -->
@@ -687,6 +703,57 @@ $("uploadLogoBtn").addEventListener("click", () =>
 $("uploadFrontBtn").addEventListener("click", () =>
   uploadSchoolImage("frontUpload", "uploadFrontBtn", "schoolFrontUrl")
 );
+
+async function uploadGalleryImages(inputId, buttonId, fieldName) {
+  const files = Array.from($(inputId).files || []);
+  if (!files.length) { status("لطفاً نخست عکس‌ها را انتخاب کنید."); return; }
+  if (files.some(file => !file.type.startsWith("image/"))) { status("تمام فایل‌ها باید عکس باشند."); return; }
+  if (files.some(file => file.size > 10 * 1024 * 1024)) { status("حجم هر عکس نباید بیشتر از ۱۰ مگابایت باشد."); return; }
+
+  const button = $(buttonId);
+  button.disabled = true;
+  try {
+    requireAdmin();
+    const urls = [];
+    for (let index = 0; index < files.length; index++) {
+      status("در حال آپلود عکس " + (index + 1) + " از " + files.length + "...");
+      const authResponse = await fetch(IMAGEKIT_AUTH_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
+      if (!authResponse.ok) throw new Error("دریافت اجازه آپلود ناموفق بود (" + authResponse.status + ").");
+      const authData = await authResponse.json();
+      const formData = new FormData();
+      formData.append("file", files[index]);
+      formData.append("fileName", files[index].name);
+      formData.append("publicKey", authData.publicKey);
+      formData.append("token", authData.token);
+      formData.append("expire", String(authData.expire));
+      formData.append("signature", authData.signature);
+      formData.append("folder", "/tolo-aftab/" + fieldName);
+      const uploadResponse = await fetch("https://upload.imagekit.io/api/v1/files/upload", { method: "POST", body: formData });
+      const uploadData = await uploadResponse.json();
+      if (!uploadResponse.ok || !uploadData.url) throw new Error(uploadData.message || "آپلود عکس انجام نشد.");
+      urls.push(uploadData.url);
+    }
+    requireAdmin();
+    const mediaRef = doc(db, "school", "media");
+    const mediaSnap = await getDoc(mediaRef);
+    const existing = mediaSnap.exists() && Array.isArray(mediaSnap.data()[fieldName]) ? mediaSnap.data()[fieldName] : [];
+    await setDoc(mediaRef, { [fieldName]: [...existing, ...urls], updatedAt: Date.now() }, { merge: true });
+    status("تمام " + urls.length + " عکس با موفقیت آپلود شد و در صفحه اصلی نمایش داده می‌شود.");
+    $(inputId).value = "";
+  } catch (error) {
+    status("خطا در آپلود عکس‌ها: " + error.message);
+    alert("خطا در آپلود عکس‌ها: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+$("uploadClassroomGalleryBtn").addEventListener("click", () => uploadGalleryImages("classroomGalleryUpload", "uploadClassroomGalleryBtn", "classroomGalleryUrls"));
+$("uploadFacilityGalleryBtn").addEventListener("click", () => uploadGalleryImages("facilityGalleryUpload", "uploadFacilityGalleryBtn", "facilityGalleryUrls"));
+
 
 </script>
 </body>

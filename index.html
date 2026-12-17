@@ -821,64 +821,86 @@
   </script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-    import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import { getFirestore, doc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
-    try {
-      const db = getFirestore(initializeApp(firebaseConfig));
-      const info = await getDoc(doc(db, "school", "info"));
-      if (info.exists()) {
-        const d = info.data();
-        if (d.name) document.querySelectorAll('[data-i18n="school"]').forEach(x => x.textContent = d.name);
-        if (d.about) document.getElementById("schoolAboutPublic").textContent = d.about;
-        if (d.tagline) document.querySelectorAll('[data-i18n="tagline"],[data-i18n="footer"]').forEach(x => x.textContent = d.tagline);
-        if (d.heroTitle) document.querySelector('[data-i18n="heroTitle"]').textContent = d.heroTitle;
-        if (d.heroText) document.querySelector('[data-i18n="heroText"]').textContent = d.heroText;
-      }
-      const detailsSnap = await getDoc(doc(db, "school", "details"));
-      if (detailsSnap.exists()) {
-        const d = detailsSnap.data();
-        const publicFields = {
-          managementInfo: "managementPublic",
-          classesInfo: "classesPublic",
-          feesInfo: "feesPublic",
-          timetableInfo: "timetablePublic",
-          facilitiesInfo: "facilitiesPublic",
-          rulesInfo: "rulesPublic",
-          aboutMeInfo: "aboutMePublic",
-          contactInfo: "contactPublic",
-          addressInfo: "addressPublic",
-          phoneInfo: "phonePublic"
-        };
-        Object.entries(publicFields).forEach(([field, elementId]) => {
-          const el = document.getElementById(elementId);
-          if (el && d[field]) el.textContent = d[field];
-        });
-        if (d.phoneInfo) {
-          const match = d.phoneInfo.match(/[+0-9۰-۹٠-٩][0-9۰-۹٠-٩ ()-]{5,}/);
-          if (match) {
-            const digits = match[0].replace(/[^0-9]/g, "");
-            CONTACTS = [{name:"مدیریت مکتب",phone:"+"+digits,whatsapp:digits}];
-          }
+
+    const db = getFirestore(initializeApp(firebaseConfig));
+
+    // نمایش زنده معلومات عمومی مکتب؛ هر ذخیره در پنل فوراً این بخش را تازه می‌کند.
+    onSnapshot(doc(db, "school", "info"), (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      if (d.name !== undefined) document.querySelectorAll('[data-i18n="school"]').forEach(el => el.textContent = d.name);
+      if (d.about !== undefined) document.getElementById("schoolAboutPublic").textContent = d.about;
+      if (d.tagline !== undefined) document.querySelectorAll('[data-i18n="tagline"],[data-i18n="footer"]').forEach(el => el.textContent = d.tagline);
+      if (d.heroTitle !== undefined) document.querySelector('[data-i18n="heroTitle"]').textContent = d.heroTitle;
+      if (d.heroText !== undefined) document.querySelector('[data-i18n="heroText"]').textContent = d.heroText;
+    }, (error) => console.error("خطا در دریافت زنده معلومات مکتب:", error));
+
+    // معلومات صنف‌ها، فیس‌ها، تایم‌ها، مدیریت، آدرس، تماس و سایر جزئیات.
+    onSnapshot(doc(db, "school", "details"), (snap) => {
+      const d = snap.exists() ? snap.data() : {};
+      const publicFields = {
+        managementInfo: "managementPublic",
+        classesInfo: "classesPublic",
+        feesInfo: "feesPublic",
+        timetableInfo: "timetablePublic",
+        facilitiesInfo: "facilitiesPublic",
+        rulesInfo: "rulesPublic",
+        aboutMeInfo: "aboutMePublic",
+        contactInfo: "contactPublic",
+        addressInfo: "addressPublic",
+        phoneInfo: "phonePublic"
+      };
+      Object.entries(publicFields).forEach(([field, elementId]) => {
+        const el = document.getElementById(elementId);
+        if (el) el.textContent = d[field] || "";
+      });
+
+      if (d.phoneInfo) {
+        const match = d.phoneInfo.match(/[+0-9۰-۹٠-٩][0-9۰-۹٠-٩ ()-]{5,}/);
+        if (match) {
+          const digits = match[0].replace(/[^0-9]/g, "");
+          CONTACTS = [{name:"مدیریت مکتب",phone:"+"+digits,whatsapp:digits}];
         }
       }
-      const news = await getDocs(collection(db, "school_news"));
-      const newsBox = document.getElementById("publicNews");
-      newsBox.textContent = "";
-      news.forEach(snap => {
-        const d = snap.data(), article = document.createElement("article");
-        const h = document.createElement("h3"); h.textContent = d.title || "";
-        const p = document.createElement("p"); p.textContent = d.body || "";
-        article.append(h,p); newsBox.append(article);
-      });
-      const teachers = await getDocs(collection(db, "school_teachers"));
+    }, (error) => console.error("خطا در دریافت زنده جزئیات مکتب:", error));
+
+    // هر استاد تازه یا حذف‌شده فوراً در صفحه اصلی منعکس می‌شود.
+    onSnapshot(collection(db, "school_teachers"), (snapshot) => {
       const teacherBox = document.getElementById("publicTeachers");
-      teacherBox.textContent = "";
-      teachers.forEach(snap => {
-        const d=snap.data(), item=document.createElement("p");
-        item.textContent=(d.name || "") + (d.subject ? " — " + d.subject : "");
+      teacherBox.replaceChildren();
+      if (snapshot.empty) {
+        teacherBox.textContent = "معلومات استادان به‌زودی درج می‌شود.";
+        return;
+      }
+      snapshot.forEach((teacher) => {
+        const d = teacher.data();
+        const item = document.createElement("p");
+        item.textContent = (d.name || "") + (d.subject ? " — " + d.subject : "");
         teacherBox.append(item);
       });
-    } catch (e) { console.info("Firebase هنوز پیکربندی نشده است."); }
-  </script>
+    }, (error) => console.error("خطا در دریافت زنده استادان:", error));
+
+    // نشر یا حذف اطلاعیه‌ها بدون نیاز به تازه‌سازی صفحه.
+    onSnapshot(collection(db, "school_news"), (snapshot) => {
+      const newsBox = document.getElementById("publicNews");
+      newsBox.replaceChildren();
+      if (snapshot.empty) {
+        newsBox.textContent = "اطلاعیه‌ای ثبت نشده است.";
+        return;
+      }
+      snapshot.forEach((news) => {
+        const d = news.data();
+        const article = document.createElement("article");
+        const h = document.createElement("h3");
+        h.textContent = d.title || "";
+        const p = document.createElement("p");
+        p.textContent = d.body || d.message || "";
+        article.append(h, p);
+        newsBox.append(article);
+      });
+    }, (error) => console.error("خطا در دریافت زنده اطلاعیه‌ها:", error));
+  </script>t>
 </body>
 </html>

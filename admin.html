@@ -222,12 +222,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
    عکس لوگوی مکتب
    <input id="logoUpload" type="file" accept="image/*">
   </label>
-  <button id="uploadLogoBtn" class="btn gold" type="button" onclick="if(window.uploadSchoolImage){window.uploadSchoolImage('logoUpload','uploadLogoBtn','schoolLogoUrl')}else{alert('بخش آپلود هنوز بارگذاری نشده است. صفحه را تازه‌سازی کنید.')}">آپلود لوگو</button>
+  <button id="uploadLogoBtn" class="btn gold" type="button" onclick="var s=document.getElementById('status');s.textContent='دکمه آپلود لوگو کلیک شد؛ در حال بررسی...';s.classList.remove('hidden');if(window.uploadSchoolImage){window.uploadSchoolImage('logoUpload','uploadLogoBtn','schoolLogoUrl')}else{ s.textContent='بخش آپلود بارگذاری نشده است. صفحه را تازه‌سازی کنید.';alert(s.textContent); }">آپلود لوگو</button>
   <label class="field">
    عکس نمای بیرونی مکتب
    <input id="frontUpload" type="file" accept="image/*">
   </label>
-  <button id="uploadFrontBtn" class="btn gold" type="button" onclick="if(window.uploadSchoolImage){window.uploadSchoolImage('frontUpload','uploadFrontBtn','schoolFrontUrl')}else{alert('بخش آپلود هنوز بارگذاری نشده است. صفحه را تازه‌سازی کنید.')}">آپلود عکس مکتب</button>
+  <button id="uploadFrontBtn" class="btn gold" type="button" onclick="var s=document.getElementById('status');s.textContent='دکمه آپلود عکس مکتب کلیک شد؛ در حال بررسی...';s.classList.remove('hidden');if(window.uploadSchoolImage){window.uploadSchoolImage('frontUpload','uploadFrontBtn','schoolFrontUrl')}else{ s.textContent='بخش آپلود بارگذاری نشده است. صفحه را تازه‌سازی کنید.';alert(s.textContent); }">آپلود عکس مکتب</button>
 
  </section>
 

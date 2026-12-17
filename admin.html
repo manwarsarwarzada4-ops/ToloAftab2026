@@ -121,14 +121,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <section id="editor" class="hidden">
 
  <nav class="tabs">
-  <button class="btn" data-tab="info">معلومات مکتب</button>
+  <button class="btn" data-tab="details">مدیریت صنف‌ها، فیس‌ها و معلومات مکتب</button>
+  <button class="btn light" data-tab="info">معلومات عمومی مکتب</button>
   <button class="btn light" data-tab="teachers">استادان</button>
   <button class="btn light" data-tab="news">اطلاعیه‌ها</button>
-  <button class="btn light" data-tab="details">معلومات تکمیلی مکتب</button>
  </nav>
 
- <section id="tab-details" class="card hidden">
-  <h2>مدیریت معلومات تکمیلی مکتب</h2>
+ <section id="tab-details" class="card">
+  <h2>مدیریت جزئیات مکتب</h2>
+  <p><strong>در این بخش تمام معلومات زیر را درج و سپس روی «ذخیره معلومات تکمیلی» کلیک کنید.</strong></p>
   <p class="muted">معلوماتی را که در وب‌سایت نمایش داده می‌شود در بخش‌های زیر وارد کنید و ذخیره نمایید.</p>
   <label class="field">
    صنف‌ها
@@ -184,7 +185,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </section>
 
  <!-- معلومات مکتب -->
- <section id="tab-info" class="card">
+ <section id="tab-info" class="card hidden">
   <h2>مدیریت معلومات عمومی</h2>
 
   <label class="field">

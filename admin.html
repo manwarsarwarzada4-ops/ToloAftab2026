@@ -222,12 +222,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
    عکس لوگوی مکتب
    <input id="logoUpload" type="file" accept="image/*">
   </label>
-  <button id="uploadLogoBtn" class="btn gold" type="button" onclick="alert('دکمه آپلود لوگو کلیک شد.');var s=document.getElementById('status');s.textContent='دکمه آپلود لوگو کلیک شد؛ در حال بررسی...';s.classList.remove('hidden');if(window.uploadSchoolImage){window.uploadSchoolImage('logoUpload','uploadLogoBtn','schoolLogoUrl')}else{ s.textContent='بخش آپلود بارگذاری نشده است. صفحه را تازه‌سازی کنید.';alert(s.textContent); }">آپلود لوگو</button>
+  <button id="uploadLogoBtn" class="btn gold" type="button">آپلود لوگو</button>
   <label class="field">
    عکس نمای بیرونی مکتب
    <input id="frontUpload" type="file" accept="image/*">
   </label>
-  <button id="uploadFrontBtn" class="btn gold" type="button" onclick="alert('دکمه آپلود عکس مکتب کلیک شد.');var s=document.getElementById('status');s.textContent='دکمه آپلود عکس مکتب کلیک شد؛ در حال بررسی...';s.classList.remove('hidden');if(window.uploadSchoolImage){window.uploadSchoolImage('frontUpload','uploadFrontBtn','schoolFrontUrl')}else{ s.textContent='بخش آپلود بارگذاری نشده است. صفحه را تازه‌سازی کنید.';alert(s.textContent); }">آپلود عکس مکتب</button>
+  <button id="uploadFrontBtn" class="btn gold" type="button">آپلود عکس مکتب</button>
 
   <hr>
   <h3>آپلود عکس‌های صنف‌ها</h3>
@@ -626,67 +626,50 @@ document.querySelectorAll("[data-tab]").forEach(button=>{
 });
 
 
-// اتصال آپلود عکس‌ها به ImageKit از راه Worker امن
-const IMAGEKIT_AUTH_URL = "https://imagekit-upload.jasimsarwarzada.workers.dev/auth";
+// سیستم آپلود عکس از طریق Worker امن؛ کلید خصوصی هرگز به مرورگر فرستاده نمی‌شود.
+const IMAGEKIT_UPLOAD_URL = "https://imagekit-upload.jasimsarwarzada.workers.dev/";
+
+async function uploadToImageKit(file, folder) {
+  requireAdmin();
+  if (!auth.currentUser) throw new Error("لطفاً دوباره وارد حساب مدیر شوید.");
+  const idToken = await auth.currentUser.getIdToken(true);
+  const formData = new FormData();
+  formData.append("file", file, file.name);
+  formData.append("fileName", file.name);
+  formData.append("folder", folder);
+
+  const response = await fetch(IMAGEKIT_UPLOAD_URL, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + idToken },
+    body: formData
+  });
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.url) {
+    throw new Error(result.message || result.error || "آپلود عکس ناموفق بود (" + response.status + ").");
+  }
+  return result;
+}
 
 async function uploadSchoolImage(inputId, buttonId, fieldName) {
-  const file = $(inputId).files[0];
-  if (!file) {
-    status("لطفاً نخست عکس مورد نظر را انتخاب کنید.");
-    return;
-  }
-  if (!file.type.startsWith("image/")) {
-    status("فایل انتخاب‌شده باید عکس باشد.");
-    return;
-  }
-  if (file.size > 10 * 1024 * 1024) {
-    status("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد.");
-    return;
-  }
+  const input = $(inputId);
+  const file = input.files && input.files[0];
+  if (!file) { status("لطفاً نخست عکس مورد نظر را انتخاب کنید."); return; }
+  if (!file.type.startsWith("image/")) { status("فایل انتخاب‌شده باید عکس باشد."); return; }
+  if (file.size > 10 * 1024 * 1024) { status("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد."); return; }
 
   const button = $(buttonId);
   button.disabled = true;
   try {
     requireAdmin();
-    status("در حال آماده‌سازی آپلود عکس...");
-
-    const authResponse = await fetch(IMAGEKIT_AUTH_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({})
-    });
-    if (!authResponse.ok) {
-      throw new Error("دریافت اجازه آپلود ناموفق بود (" + authResponse.status + ").");
-    }
-    const authData = await authResponse.json();
-
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("fileName", file.name);
-    formData.append("publicKey", authData.publicKey);
-    formData.append("token", authData.token);
-    formData.append("expire", String(authData.expire));
-    formData.append("signature", authData.signature);
-    formData.append("folder", "/tolo-aftab");
-
     status("عکس در حال آپلود است...");
-    const uploadResponse = await fetch("https://upload.imagekit.io/api/v1/files/upload", {
-      method: "POST",
-      body: formData
-    });
-    const uploadData = await uploadResponse.json();
-    if (!uploadResponse.ok || !uploadData.url) {
-      throw new Error(uploadData.message || "آپلود عکس انجام نشد.");
-    }
-
-    requireAdmin();
+    const uploaded = await uploadToImageKit(file, "/tolo-aftab");
     await setDoc(doc(db, "school", "media"), {
-      [fieldName]: uploadData.url,
+      [fieldName]: uploaded.url,
       updatedAt: Date.now()
     }, { merge: true });
-
     status("عکس با موفقیت آپلود و در صفحه اصلی ذخیره شد.");
-    $(inputId).value = "";
+    input.value = "";
   } catch (error) {
     status("خطا در آپلود عکس: " + error.message);
     alert("خطا در آپلود عکس: " + error.message);
@@ -694,8 +677,6 @@ async function uploadSchoolImage(inputId, buttonId, fieldName) {
     button.disabled = false;
   }
 }
-
-window.uploadSchoolImage = uploadSchoolImage;
 
 $("uploadLogoBtn").addEventListener("click", () =>
   uploadSchoolImage("logoUpload", "uploadLogoBtn", "schoolLogoUrl")
@@ -705,7 +686,8 @@ $("uploadFrontBtn").addEventListener("click", () =>
 );
 
 async function uploadGalleryImages(inputId, buttonId, fieldName) {
-  const files = Array.from($(inputId).files || []);
+  const input = $(inputId);
+  const files = Array.from(input.files || []);
   if (!files.length) { status("لطفاً نخست عکس‌ها را انتخاب کنید."); return; }
   if (files.some(file => !file.type.startsWith("image/"))) { status("تمام فایل‌ها باید عکس باشند."); return; }
   if (files.some(file => file.size > 10 * 1024 * 1024)) { status("حجم هر عکس نباید بیشتر از ۱۰ مگابایت باشد."); return; }
@@ -717,33 +699,23 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
     const urls = [];
     for (let index = 0; index < files.length; index++) {
       status("در حال آپلود عکس " + (index + 1) + " از " + files.length + "...");
-      const authResponse = await fetch(IMAGEKIT_AUTH_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({})
-      });
-      if (!authResponse.ok) throw new Error("دریافت اجازه آپلود ناموفق بود (" + authResponse.status + ").");
-      const authData = await authResponse.json();
-      const formData = new FormData();
-      formData.append("file", files[index]);
-      formData.append("fileName", files[index].name);
-      formData.append("publicKey", authData.publicKey);
-      formData.append("token", authData.token);
-      formData.append("expire", String(authData.expire));
-      formData.append("signature", authData.signature);
-      formData.append("folder", "/tolo-aftab/" + fieldName);
-      const uploadResponse = await fetch("https://upload.imagekit.io/api/v1/files/upload", { method: "POST", body: formData });
-      const uploadData = await uploadResponse.json();
-      if (!uploadResponse.ok || !uploadData.url) throw new Error(uploadData.message || "آپلود عکس انجام نشد.");
-      urls.push(uploadData.url);
+      const folder = "/tolo-aftab/" + (fieldName === "classroomGalleryUrls" ? "classrooms" : "facilities");
+      const uploaded = await uploadToImageKit(files[index], folder);
+      urls.push(uploaded.url);
     }
+
     requireAdmin();
     const mediaRef = doc(db, "school", "media");
     const mediaSnap = await getDoc(mediaRef);
-    const existing = mediaSnap.exists() && Array.isArray(mediaSnap.data()[fieldName]) ? mediaSnap.data()[fieldName] : [];
-    await setDoc(mediaRef, { [fieldName]: [...existing, ...urls], updatedAt: Date.now() }, { merge: true });
-    status("تمام " + urls.length + " عکس با موفقیت آپلود شد و در صفحه اصلی نمایش داده می‌شود.");
-    $(inputId).value = "";
+    const existing = mediaSnap.exists() && Array.isArray(mediaSnap.data()[fieldName])
+      ? mediaSnap.data()[fieldName] : [];
+    await setDoc(mediaRef, {
+      [fieldName]: [...existing, ...urls],
+      updatedAt: Date.now()
+    }, { merge: true });
+
+    status("تمام " + urls.length + " عکس با موفقیت آپلود شد.");
+    input.value = "";
   } catch (error) {
     status("خطا در آپلود عکس‌ها: " + error.message);
     alert("خطا در آپلود عکس‌ها: " + error.message);
@@ -751,8 +723,13 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
     button.disabled = false;
   }
 }
-$("uploadClassroomGalleryBtn").addEventListener("click", () => uploadGalleryImages("classroomGalleryUpload", "uploadClassroomGalleryBtn", "classroomGalleryUrls"));
-$("uploadFacilityGalleryBtn").addEventListener("click", () => uploadGalleryImages("facilityGalleryUpload", "uploadFacilityGalleryBtn", "facilityGalleryUrls"));
+
+$("uploadClassroomGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("classroomGalleryUpload", "uploadClassroomGalleryBtn", "classroomGalleryUrls")
+);
+$("uploadFacilityGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("facilityGalleryUpload", "uploadFacilityGalleryBtn", "facilityGalleryUrls")
+);
 
 
 </script>

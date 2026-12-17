@@ -664,11 +664,11 @@
   <section id="about" class="quick-grid"><div><h2>معرفی مکتب</h2><p id="schoolAboutPublic">لیسه عالی خصوصی طلوع آفتاب؛ محیطی برای آموزش، رشد و پرورش استعدادها.</p></div></section>
   <section id="management" class="quick-grid"><div><h2>مدیر و مؤسس مکتب</h2><p id="managementPublic">با مدیریت و برنامه‌ریزی آموزشی، برای پیشرفت دانش‌آموزان تلاش می‌کنیم.</p></div></section>
   <section id="teachers" class="quick-grid"><div><h2>استادان</h2><div id="publicTeachers">معلومات استادان به‌زودی درج می‌شود.</div></div></section>
-  <section id="classes" class="quick-grid"><div><h2>صنف‌ها</h2><p id="classesPublic">معلومات صنف‌ها از سوی مدیریت مکتب تکمیل می‌شود.</p></div></section>
+  <section id="classes" class="quick-grid"><div><h2>صنف‌ها</h2><p id="classesPublic">معلومات صنف‌ها از سوی مدیریت مکتب تکمیل می‌شود.</p><div id="classGalleryPublic" class="school-photo-gallery"></div></div></section>
   <section id="timetable" class="quick-grid"><div><h2>تایم‌های مکتب</h2><p id="timetablePublic">تقسیم اوقات مکتب از سوی مدیریت تکمیل می‌شود.</p></div></section>
   <section id="fees" class="quick-grid"><div><h2>فیس‌ها</h2><p id="feesPublic">برای دریافت معلومات دقیق فیس‌ها با اداره مکتب تماس بگیرید.</p></div></section>
   <section id="admission" class="quick-grid"><div><h2>ثبت‌نام</h2><p>برای ثبت‌نام و شرایط پذیرش با اداره مکتب تماس بگیرید.</p></div></section>
-  <section id="facilities" class="quick-grid"><div><h2>امکانات</h2><p id="facilitiesPublic">معلومات امکانات آموزشی مکتب به‌زودی اضافه می‌شود.</p></div></section>
+  <section id="facilities" class="quick-grid"><div><h2>امکانات</h2><p id="facilitiesPublic">معلومات امکانات آموزشی مکتب به‌زودی اضافه می‌شود.</p><div id="facilityGalleryPublic" class="school-photo-gallery"></div></div></section>
   <section id="contact" class="quick-grid"><div><h2>تماس با ما</h2><p id="contactPublic">برای تماس، از دکمه‌های تماس و واتساپ در صفحه نخست استفاده کنید.</p><p id="addressPublic"></p><p id="phonePublic"></p></div></section>
   <section id="aboutme" class="quick-grid"><div><h2>دربارهٔ من</h2><p id="aboutMePublic">لیسه عالی خصوصی طلوع آفتاب</p></div></section>
   <section id="rules" class="quick-grid"><div><h2>قوانین مکتب</h2><p id="rulesPublic">رعایت نظم، احترام متقابل و پابندی به برنامه‌های درسی از اصول مکتب است.</p></div></section>
@@ -819,6 +819,10 @@
       document.getElementById("teacherInfoDialog").close();
     });
   </script>
+  <style>
+    .school-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+    .school-photo-gallery img{width:100%;height:180px;object-fit:cover;border-radius:12px;box-shadow:0 3px 12px #0002;cursor:pointer}
+  </style>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import { getFirestore, doc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
@@ -874,6 +878,27 @@
       const front = document.querySelector(".hero-building");
       if (media.schoolLogoUrl && logo) logo.src = media.schoolLogoUrl;
       if (media.schoolFrontUrl && front) front.src = media.schoolFrontUrl;
+      const renderGallery = (elementId, urls, label) => {
+        const gallery = document.getElementById(elementId);
+        if (!gallery) return;
+        gallery.replaceChildren();
+        (Array.isArray(urls) ? urls : []).forEach((url, index) => {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = label + " " + (index + 1);
+          img.loading = "lazy";
+          img.className = "click-to-zoom";
+          img.addEventListener("click", () => {
+            const dialog = document.getElementById("imageLightbox");
+            document.getElementById("lightboxImage").src = url;
+            document.getElementById("lightboxCaption").textContent = img.alt;
+            dialog.showModal();
+          });
+          gallery.append(img);
+        });
+      };
+      renderGallery("classGalleryPublic", media.classroomGalleryUrls, "عکس صنف");
+      renderGallery("facilityGalleryPublic", media.facilityGalleryUrls, "عکس امکانات");
     }, (error) => console.error("خطا در دریافت عکس‌های مکتب:", error));
 
     // هر استاد تازه یا حذف‌شده فوراً در صفحه اصلی منعکس می‌شود.

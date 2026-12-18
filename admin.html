@@ -121,82 +121,132 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <section id="editor" class="hidden">
 
  <nav class="tabs">
-  <button class="btn" data-tab="details">مدیریت صنف‌ها، فیس‌ها و معلومات مکتب</button>
+  <button class="btn" data-tab="details">مدیریت جداگانه بخش‌های مکتب</button>
   <button class="btn light" data-tab="info">معلومات عمومی مکتب</button>
   <button class="btn light" data-tab="teachers">استادان</button>
   <button class="btn light" data-tab="news">اطلاعیه‌ها</button>
  </nav>
 
- <section id="tab-details" class="card">
-  <h2>مدیریت جزئیات مکتب</h2>
-  <p><strong>در این بخش تمام معلومات زیر را درج و سپس روی «ذخیره معلومات تکمیلی» کلیک کنید.</strong></p>
-  <p class="muted">معلوماتی را که در وب‌سایت نمایش داده می‌شود در بخش‌های زیر وارد کنید و ذخیره نمایید.</p>
-  <label class="field">
-   صنف‌ها
-   <textarea id="classesInfo" placeholder="صنف‌های موجود، رشته‌ها و معلومات هر صنف را بنویسید."></textarea>
-  </label>
+ <section id="tab-details">
+  <h2>مدیریت جداگانه معلومات مکتب</h2>
+  <p class="muted">هر بخش را جداگانه تکمیل کنید و دکمه ذخیره همان بخش را بزنید. ذخیره یک بخش، معلومات بخش‌های دیگر را تغییر نمی‌دهد.</p>
 
-  <label class="field">
-   فیس‌ها
-   <textarea id="feesInfo" placeholder="فیس هر صنف، فیس ثبت‌نام و توضیحات پرداخت را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>صنف‌ها</h3>
+   <label class="field">
+    صنف‌ها
+    <textarea id="classesInfo" placeholder="صنف‌های موجود، رشته‌ها و معلومات هر صنف را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="classesInfo">ذخیره صنف‌ها</button>
+  </section>
 
-  <label class="field">
-   ترانسپورت
-   <textarea id="transportInfo" placeholder="مسیرها، هزینه و شرایط ترانسپورت مکتب را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>فیس‌ها</h3>
+   <label class="field">
+    فیس‌ها
+    <textarea id="feesInfo" placeholder="فیس هر صنف، فیس ثبت‌نام و توضیحات پرداخت را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="feesInfo">ذخیره فیس‌ها</button>
+  </section>
 
-  <label class="field">
-   شرایط ثبت‌نام
-   <textarea id="registrationInfo" placeholder="اسناد لازم، شرایط پذیرش و مراحل ثبت‌نام را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>ترانسپورت</h3>
+   <label class="field">
+    ترانسپورت
+    <textarea id="transportInfo" placeholder="مسیرها، هزینه و شرایط ترانسپورت مکتب را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="transportInfo">ذخیره ترانسپورت</button>
+  </section>
 
-  <label class="field">
-   تایم‌های مکتب
-   <textarea id="timetableInfo" placeholder="ساعت شروع، ختم، تقسیم اوقات و روزهای درسی را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>شرایط ثبت‌نام</h3>
+   <label class="field">
+    شرایط ثبت‌نام
+    <textarea id="registrationInfo" placeholder="اسناد لازم، شرایط پذیرش و مراحل ثبت‌نام را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="registrationInfo">ذخیره شرایط ثبت‌نام</button>
+  </section>
 
-  <label class="field">
-   آدرس مکتب
-   <textarea id="addressInfo" placeholder="آدرس کامل مکتب را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>تایم‌های مکتب</h3>
+   <label class="field">
+    تایم‌های مکتب
+    <textarea id="timetableInfo" placeholder="ساعت شروع، ختم، تقسیم اوقات و روزهای درسی را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="timetableInfo">ذخیره تایم‌های مکتب</button>
+  </section>
 
-  <label class="field">
-   شماره‌های تماس
-   <textarea id="phoneInfo" placeholder="شماره تماس، واتساپ و شماره‌های ضروری را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>آدرس مکتب</h3>
+   <label class="field">
+    آدرس مکتب
+    <textarea id="addressInfo" placeholder="آدرس کامل مکتب را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="addressInfo">ذخیره آدرس مکتب</button>
+  </section>
 
-  <label class="field">
-   معلومات مدیر و مؤسس
-   <textarea id="managementInfo" placeholder="نام و معرفی مدیر، مؤسس و مسئولان مکتب را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>شماره‌های تماس</h3>
+   <label class="field">
+    شماره‌های تماس
+    <textarea id="phoneInfo" placeholder="شماره تماس، واتساپ و شماره‌های ضروری را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="phoneInfo">ذخیره شماره‌های تماس</button>
+  </section>
 
-  <label class="field">
-   تفریگاه و فعالیت‌های تفریحی
-   <textarea id="recreationInfo" placeholder="فضای تفریح، بازی‌ها و فعالیت‌های تفریحی شاگردان را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>معلومات مدیر و مؤسس</h3>
+   <label class="field">
+    معلومات مدیر و مؤسس
+    <textarea id="managementInfo" placeholder="نام و معرفی مدیر، مؤسس و مسئولان مکتب را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="managementInfo">ذخیره معلومات مدیر و مؤسس</button>
+  </section>
 
-  <label class="field">
-   امکانات مکتب
-   <textarea id="facilitiesInfo" placeholder="کتابخانه، لابراتوار، کمپیوتر، صنف‌ها و سایر امکانات را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>تفریگاه و فعالیت‌های تفریحی</h3>
+   <label class="field">
+    تفریگاه و فعالیت‌های تفریحی
+    <textarea id="recreationInfo" placeholder="فضای تفریح، بازی‌ها و فعالیت‌های تفریحی شاگردان را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="recreationInfo">ذخیره تفریگاه و فعالیت‌های تفریحی</button>
+  </section>
 
-  <label class="field">
-   قوانین مکتب
-   <textarea id="rulesInfo" placeholder="قوانین، حاضری، نظم، لباس و مقررات مکتب را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>امکانات مکتب</h3>
+   <label class="field">
+    امکانات مکتب
+    <textarea id="facilitiesInfo" placeholder="کتابخانه، لابراتوار، کمپیوتر، صنف‌ها و سایر امکانات را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="facilitiesInfo">ذخیره امکانات مکتب</button>
+  </section>
 
-  <label class="field">
-   معلومات دربارهٔ من
-   <textarea id="aboutMeInfo" placeholder="معرفی کوتاه خودتان و مسئولیت‌تان در مکتب را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>قوانین مکتب</h3>
+   <label class="field">
+    قوانین مکتب
+    <textarea id="rulesInfo" placeholder="قوانین، حاضری، نظم، لباس و مقررات مکتب را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="rulesInfo">ذخیره قوانین مکتب</button>
+  </section>
 
-  <label class="field">
-   معلومات تماس با ما
-   <textarea id="contactInfo" placeholder="راه‌های تماس، ایمیل، موقعیت و ساعات پاسخ‌گویی را بنویسید."></textarea>
-  </label>
+  <section class="card">
+   <h3>معلومات دربارهٔ من</h3>
+   <label class="field">
+    معلومات دربارهٔ من
+    <textarea id="aboutMeInfo" placeholder="معرفی کوتاه خودتان و مسئولیت‌تان در مکتب را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="aboutMeInfo">ذخیره معلومات دربارهٔ من</button>
+  </section>
 
-  <button id="saveDetails" class="btn gold">ذخیره معلومات تکمیلی</button>
+  <section class="card">
+   <h3>معلومات تماس با ما</h3>
+   <label class="field">
+    معلومات تماس با ما
+    <textarea id="contactInfo" placeholder="راه‌های تماس، ایمیل، موقعیت و ساعات پاسخ‌گویی را بنویسید."></textarea>
+   </label>
+   <button class="btn gold" type="button" data-save-field="contactInfo">ذخیره معلومات تماس با ما</button>
+  </section>
  </section>
 
  <!-- معلومات مکتب -->
@@ -500,30 +550,26 @@ async function loadDetails(){
  }
 }
 
-// ذخیره معلومات تکمیلی مکتب
-$("saveDetails").onclick = async () => {
- try{
-  requireAdmin();
-  await setDoc(doc(db,"school","details"),{
-   classesInfo: $("classesInfo").value.trim(),
-   feesInfo: $("feesInfo").value.trim(),
-   timetableInfo: $("timetableInfo").value.trim(),
-   transportInfo: $("transportInfo").value.trim(),
-   registrationInfo: $("registrationInfo").value.trim(),
-   recreationInfo: $("recreationInfo").value.trim(),
-   addressInfo: $("addressInfo").value.trim(),
-   phoneInfo: $("phoneInfo").value.trim(),
-   managementInfo: $("managementInfo").value.trim(),
-   facilitiesInfo: $("facilitiesInfo").value.trim(),
-   rulesInfo: $("rulesInfo").value.trim(),
-   aboutMeInfo: $("aboutMeInfo").value.trim(),
-   contactInfo: $("contactInfo").value.trim()
-  },{merge:true});
-  status("معلومات تکمیلی مکتب با موفقیت ذخیره شد.");
- }catch(error){
-  status("ذخیره معلومات تکمیلی ناموفق بود: " + error.message);
- }
-};
+// ذخیره مستقل هر بخش معلومات مکتب
+document.querySelectorAll("[data-save-field]").forEach(button => {
+ button.addEventListener("click", async () => {
+  const fieldName = button.dataset.saveField;
+  const input = $(fieldName);
+  try {
+   requireAdmin();
+   button.disabled = true;
+   await setDoc(doc(db,"school","details"), {
+    [fieldName]: input.value.trim(),
+    updatedAt: Date.now()
+   }, {merge:true});
+   status("معلومات بخش «" + button.textContent.replace("ذخیره ","") + "» با موفقیت ذخیره شد.");
+  } catch(error) {
+   status("ذخیره معلومات ناموفق بود: " + error.message);
+  } finally {
+   button.disabled = false;
+  }
+ });
+});
 
 // ذخیره معلومات
 $("saveInfo").onclick = async () => {

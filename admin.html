@@ -142,6 +142,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </label>
 
   <label class="field">
+   ترانسپورت
+   <textarea id="transportInfo" placeholder="مسیرها، هزینه و شرایط ترانسپورت مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   شرایط ثبت‌نام
+   <textarea id="registrationInfo" placeholder="اسناد لازم، شرایط پذیرش و مراحل ثبت‌نام را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
    تایم‌های مکتب
    <textarea id="timetableInfo" placeholder="ساعت شروع، ختم، تقسیم اوقات و روزهای درسی را بنویسید."></textarea>
   </label>
@@ -159,6 +169,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <label class="field">
    معلومات مدیر و مؤسس
    <textarea id="managementInfo" placeholder="نام و معرفی مدیر، مؤسس و مسئولان مکتب را بنویسید."></textarea>
+  </label>
+
+  <label class="field">
+   تفریگاه و فعالیت‌های تفریحی
+   <textarea id="recreationInfo" placeholder="فضای تفریح، بازی‌ها و فعالیت‌های تفریحی شاگردان را بنویسید."></textarea>
   </label>
 
   <label class="field">
@@ -236,6 +251,42 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <input id="classroomGalleryUpload" type="file" accept="image/*" multiple>
   </label>
   <button id="uploadClassroomGalleryBtn" class="btn gold" type="button">آپلود عکس‌های صنف‌ها</button>
+
+
+  <hr>
+  <h3>آپلود عکس‌های فیس‌ها</h3>
+  <label class="field">انتخاب عکس‌های فیس‌ها (تعرفه یا جدول فیس)
+   <input id="feesGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadFeesGalleryBtn" class="btn gold" type="button">آپلود عکس‌های فیس‌ها</button>
+
+  <hr>
+  <h3>آپلود عکس‌های ترانسپورت</h3>
+  <label class="field">انتخاب عکس‌های ترانسپورت
+   <input id="transportGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadTransportGalleryBtn" class="btn gold" type="button">آپلود عکس‌های ترانسپورت</button>
+
+  <hr>
+  <h3>آپلود عکس‌های ثبت‌نام</h3>
+  <label class="field">انتخاب عکس‌های ثبت‌نام
+   <input id="registrationGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadRegistrationGalleryBtn" class="btn gold" type="button">آپلود عکس‌های ثبت‌نام</button>
+
+  <hr>
+  <h3>آپلود عکس‌های قوانین مکتب</h3>
+  <label class="field">انتخاب عکس‌های قوانین
+   <input id="rulesGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadRulesGalleryBtn" class="btn gold" type="button">آپلود عکس‌های قوانین</button>
+
+  <hr>
+  <h3>آپلود عکس‌های تفریگاه</h3>
+  <label class="field">انتخاب عکس‌های تفریگاه و فعالیت‌ها
+   <input id="recreationGalleryUpload" type="file" accept="image/*" multiple>
+  </label>
+  <button id="uploadRecreationGalleryBtn" class="btn gold" type="button">آپلود عکس‌های تفریگاه</button>
 
   <hr>
   <h3>آپلود عکس‌های امکانات مکتب</h3>
@@ -436,6 +487,9 @@ async function loadDetails(){
   $("classesInfo").value = data.classesInfo || "";
   $("feesInfo").value = data.feesInfo || "";
   $("timetableInfo").value = data.timetableInfo || "";
+  $("transportInfo").value = data.transportInfo || "";
+  $("registrationInfo").value = data.registrationInfo || "";
+  $("recreationInfo").value = data.recreationInfo || "";
   $("addressInfo").value = data.addressInfo || "";
   $("phoneInfo").value = data.phoneInfo || "";
   $("managementInfo").value = data.managementInfo || "";
@@ -454,6 +508,9 @@ $("saveDetails").onclick = async () => {
    classesInfo: $("classesInfo").value.trim(),
    feesInfo: $("feesInfo").value.trim(),
    timetableInfo: $("timetableInfo").value.trim(),
+   transportInfo: $("transportInfo").value.trim(),
+   registrationInfo: $("registrationInfo").value.trim(),
+   recreationInfo: $("recreationInfo").value.trim(),
    addressInfo: $("addressInfo").value.trim(),
    phoneInfo: $("phoneInfo").value.trim(),
    managementInfo: $("managementInfo").value.trim(),
@@ -739,7 +796,8 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
     const urls = [];
     for (let index = 0; index < files.length; index++) {
       status("در حال آپلود عکس " + (index + 1) + " از " + files.length + "...");
-      const folder = "/tolo-aftab/" + (fieldName === "classroomGalleryUrls" ? "classrooms" : "facilities");
+      const folderNames = { classroomGalleryUrls:"classrooms", facilityGalleryUrls:"facilities", feesGalleryUrls:"fees", transportGalleryUrls:"transport", registrationGalleryUrls:"registration", rulesGalleryUrls:"rules", recreationGalleryUrls:"recreation" };
+      const folder = "/tolo-aftab/" + (folderNames[fieldName] || "other");
       const uploaded = await uploadToImageKit(files[index], folder);
       urls.push(uploaded.url);
     }
@@ -770,6 +828,23 @@ $("uploadClassroomGalleryBtn").addEventListener("click", () =>
 $("uploadFacilityGalleryBtn").addEventListener("click", () =>
   uploadGalleryImages("facilityGalleryUpload", "uploadFacilityGalleryBtn", "facilityGalleryUrls")
 );
+
+$("uploadFeesGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("feesGalleryUpload", "uploadFeesGalleryBtn", "feesGalleryUrls")
+);
+$("uploadTransportGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("transportGalleryUpload", "uploadTransportGalleryBtn", "transportGalleryUrls")
+);
+$("uploadRegistrationGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("registrationGalleryUpload", "uploadRegistrationGalleryBtn", "registrationGalleryUrls")
+);
+$("uploadRulesGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("rulesGalleryUpload", "uploadRulesGalleryBtn", "rulesGalleryUrls")
+);
+$("uploadRecreationGalleryBtn").addEventListener("click", () =>
+  uploadGalleryImages("recreationGalleryUpload", "uploadRecreationGalleryBtn", "recreationGalleryUrls")
+);
+
 
 
 </script>

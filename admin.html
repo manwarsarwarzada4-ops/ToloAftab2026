@@ -137,6 +137,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     صنف‌ها
     <textarea id="classesInfo" placeholder="صنف‌های موجود، رشته‌ها و معلومات هر صنف را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="classesInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="classesInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="classesInfo">ذخیره صنف‌ها</button>
   </section>
 
@@ -146,6 +147,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     فیس‌ها
     <textarea id="feesInfo" placeholder="فیس هر صنف، فیس ثبت‌نام و توضیحات پرداخت را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="feesInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="feesInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="feesInfo">ذخیره فیس‌ها</button>
   </section>
 
@@ -155,6 +157,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     ترانسپورت
     <textarea id="transportInfo" placeholder="مسیرها، هزینه و شرایط ترانسپورت مکتب را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="transportInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="transportInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="transportInfo">ذخیره ترانسپورت</button>
   </section>
 
@@ -164,6 +167,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     شرایط ثبت‌نام
     <textarea id="registrationInfo" placeholder="اسناد لازم، شرایط پذیرش و مراحل ثبت‌نام را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="registrationInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="registrationInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="registrationInfo">ذخیره شرایط ثبت‌نام</button>
   </section>
 
@@ -173,6 +177,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     تایم‌های مکتب
     <textarea id="timetableInfo" placeholder="ساعت شروع، ختم، تقسیم اوقات و روزهای درسی را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="timetableInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="timetableInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="timetableInfo">ذخیره تایم‌های مکتب</button>
   </section>
 
@@ -182,6 +187,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     آدرس مکتب
     <textarea id="addressInfo" placeholder="آدرس کامل مکتب را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="addressInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="addressInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="addressInfo">ذخیره آدرس مکتب</button>
   </section>
 
@@ -191,6 +197,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     شماره‌های تماس
     <textarea id="phoneInfo" placeholder="شماره تماس، واتساپ و شماره‌های ضروری را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="phoneInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="phoneInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="phoneInfo">ذخیره شماره‌های تماس</button>
   </section>
 
@@ -200,7 +207,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
     معلومات مدیر و مؤسس
     <textarea id="managementInfo" placeholder="نام و معرفی مدیر، مؤسس و مسئولان مکتب را بنویسید."></textarea>
    </label>
-   <button class="btn gold" type="button" data-save-field="managementInfo">ذخیره معلومات مدیر و مؤسس</button>
+   <label class="field">عکس‌های مربوط به این بخش<input id="managementInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="managementInfo">آپلود عکس‌های این بخش</button>
+   
+  <hr><h3>مدیر مکتب</h3>
+  <label class="field">نام مدیر<input id="directorName"></label>
+  <label class="field">معرفی مدیر<textarea id="directorBio"></textarea></label>
+  <label class="field">عکس مدیر<input id="directorPhoto" type="file" accept="image/*"></label>
+  <button class="btn light" type="button" id="uploadDirectorPhoto">آپلود عکس مدیر</button>
+  <button class="btn gold" type="button" id="saveDirector">ذخیره معلومات مدیر</button>
+  <hr><h3>مؤسس مکتب</h3>
+  <label class="field">نام مؤسس<input id="founderName"></label>
+  <label class="field">معرفی مؤسس<textarea id="founderBio"></textarea></label>
+  <label class="field">عکس مؤسس<input id="founderPhoto" type="file" accept="image/*"></label>
+  <button class="btn light" type="button" id="uploadFounderPhoto">آپلود عکس مؤسس</button>
+  <button class="btn gold" type="button" id="saveFounder">ذخیره معلومات مؤسس</button>
+
+  <button class="btn gold" type="button" data-save-field="managementInfo">ذخیره معلومات مدیر و مؤسس</button>
   </section>
 
   <section class="card">
@@ -209,6 +231,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     تفریگاه و فعالیت‌های تفریحی
     <textarea id="recreationInfo" placeholder="فضای تفریح، بازی‌ها و فعالیت‌های تفریحی شاگردان را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="recreationInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="recreationInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="recreationInfo">ذخیره تفریگاه و فعالیت‌های تفریحی</button>
   </section>
 
@@ -218,6 +241,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     امکانات مکتب
     <textarea id="facilitiesInfo" placeholder="کتابخانه، لابراتوار، کمپیوتر، صنف‌ها و سایر امکانات را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="facilitiesInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="facilitiesInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="facilitiesInfo">ذخیره امکانات مکتب</button>
   </section>
 
@@ -227,6 +251,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     قوانین مکتب
     <textarea id="rulesInfo" placeholder="قوانین، حاضری، نظم، لباس و مقررات مکتب را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="rulesInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="rulesInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="rulesInfo">ذخیره قوانین مکتب</button>
   </section>
 
@@ -236,6 +261,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     معلومات دربارهٔ من
     <textarea id="aboutMeInfo" placeholder="معرفی کوتاه خودتان و مسئولیت‌تان در مکتب را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="aboutMeInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="aboutMeInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="aboutMeInfo">ذخیره معلومات دربارهٔ من</button>
   </section>
 
@@ -245,6 +271,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
     معلومات تماس با ما
     <textarea id="contactInfo" placeholder="راه‌های تماس، ایمیل، موقعیت و ساعات پاسخ‌گویی را بنویسید."></textarea>
    </label>
+   <label class="field">عکس‌های مربوط به این بخش<input id="contactInfoPhotos" type="file" accept="image/*" multiple></label><button class="btn light" type="button" data-upload-section="contactInfo">آپلود عکس‌های این بخش</button>
    <button class="btn gold" type="button" data-save-field="contactInfo">ذخیره معلومات تماس با ما</button>
   </section>
  </section>
@@ -547,6 +574,8 @@ async function loadDetails(){
   $("rulesInfo").value = data.rulesInfo || "";
   $("aboutMeInfo").value = data.aboutMeInfo || "";
   $("contactInfo").value = data.contactInfo || "";
+  $("directorName").value=data.directorName||""; $("directorBio").value=data.directorBio||"";
+  $("founderName").value=data.founderName||""; $("founderBio").value=data.founderBio||"";
  }
 }
 
@@ -768,6 +797,27 @@ document.querySelectorAll("[data-tab]").forEach(button=>{
  };
 });
 
+
+
+async function uploadSectionPhotos(field,inputId){
+ const input=$(inputId),files=Array.from(input.files||[]);
+ if(!files.length){status("لطفاً عکس انتخاب کنید.");return;}
+ if(files.some(f=>!f.type.startsWith("image/")||f.size>10*1024*1024)){status("فقط عکس معتبر تا ۱۰ مگابایت مجاز است.");return;}
+ try{requireAdmin();const urls=[];for(const file of files){const result=await uploadToImageKit(file,"/tolo-aftab");urls.push(result.url);}
+ const key=field+"ImageUrls",ref=doc(db,"school","media"),snap=await getDoc(ref),old=snap.exists()&&Array.isArray(snap.data()[key])?snap.data()[key]:[];
+ await setDoc(ref,{[key]:[...old,...urls],updatedAt:Date.now()},{merge:true});input.value="";status("عکس‌های این بخش ذخیره شد.");}
+ catch(e){status("خطا در آپلود عکس: "+e.message);}
+}
+document.querySelectorAll("[data-upload-section]").forEach(b=>b.addEventListener("click",()=>uploadSectionPhotos(b.dataset.uploadSection,b.dataset.uploadSection+"Photos")));
+async function saveProfile(kind){
+ try{requireAdmin();await setDoc(doc(db,"school","details"),{[kind+"Name"]:$(kind+"Name").value.trim(),[kind+"Bio"]:$(kind+"Bio").value.trim()},{merge:true});status("معلومات ذخیره شد.");}catch(e){status(e.message);}
+}
+async function uploadProfilePhoto(kind){
+ const file=$(kind+"Photo").files[0];if(!file){status("عکس را انتخاب کنید.");return;}
+ try{requireAdmin();if(!file.type.startsWith("image/")||file.size>10*1024*1024)throw new Error("عکس نامعتبر یا بزرگ‌تر از ۱۰ مگابایت است.");const result=await uploadToImageKit(file,"/tolo-aftab");await setDoc(doc(db,"school","media"),{[kind+"PhotoUrl"]:result.url},{merge:true});$(kind+"Photo").value="";status("عکس ذخیره شد.");}catch(e){status("خطا: "+e.message);}
+}
+$("saveDirector").onclick=()=>saveProfile("director"); $("saveFounder").onclick=()=>saveProfile("founder");
+$("uploadDirectorPhoto").onclick=()=>uploadProfilePhoto("director"); $("uploadFounderPhoto").onclick=()=>uploadProfilePhoto("founder");
 
 // سیستم آپلود عکس از طریق Worker امن؛ کلید خصوصی هرگز به مرورگر فرستاده نمی‌شود.
 const IMAGEKIT_UPLOAD_URL = "https://imagekit-upload.jasimsarwarzada.workers.dev/";

@@ -328,6 +328,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <input id="classroomGalleryUpload" type="file" accept="image/*" multiple>
   </label>
   <button id="uploadClassroomGalleryBtn" class="btn gold" type="button">آپلود عکس‌های صنف‌ها</button>
+  <div id="classroomGalleryList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px"></div>
 
 
   <hr>
@@ -918,9 +919,46 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
   }
 }
 
-$("uploadClassroomGalleryBtn").addEventListener("click", () =>
-  uploadGalleryImages("classroomGalleryUpload", "uploadClassroomGalleryBtn", "classroomGalleryUrls")
-);
+
+async function loadClassroomGallery() {
+ const list = $("classroomGalleryList");
+ if (!list) return;
+ list.textContent = "در حال بارگذاری عکس‌های صنف‌ها...";
+ try {
+  const snap = await getDoc(doc(db, "school", "media"));
+  const urls = snap.exists() && Array.isArray(snap.data().classroomGalleryUrls) ? snap.data().classroomGalleryUrls : [];
+  list.replaceChildren();
+  if (!urls.length) { list.textContent = "هنوز عکسی برای صنف‌ها ثبت نشده است."; return; }
+  urls.forEach((url, index) => {
+   const card = document.createElement("div");
+   card.style.cssText = "border:1px solid #ddd;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:7px";
+   const img = document.createElement("img"); img.src=url; img.alt="عکس صنف "+(index+1);
+   img.style.cssText="width:100%;height:105px;object-fit:cover;border-radius:7px";
+   const remove=document.createElement("button"); remove.type="button"; remove.className="btn"; remove.textContent="حذف این عکس";
+   remove.addEventListener("click", async()=>{
+    if(!confirm("آیا مطمئن هستید این عکس از گالری صنف‌ها حذف شود؟")) return;
+    remove.disabled=true;
+    try{
+     requireAdmin();
+     const ref=doc(db,"school","media"); const fresh=await getDoc(ref);
+     const current=fresh.exists()&&Array.isArray(fresh.data().classroomGalleryUrls)?[...fresh.data().classroomGalleryUrls]:[];
+     const position=current.indexOf(url);
+     if(position<0) throw new Error("این عکس دیگر در گالری موجود نیست؛ صفحه را تازه کنید.");
+     current.splice(position,1);
+     await setDoc(ref,{classroomGalleryUrls:current,updatedAt:Date.now()},{merge:true});
+     status("عکس از گالری صنف‌ها حذف شد."); await loadClassroomGallery();
+    }catch(error){status("حذف عکس ناموفق بود: "+error.message);alert("حذف عکس ناموفق بود: "+error.message);remove.disabled=false;}
+   });
+   card.append(img,remove); list.append(card);
+  });
+ }catch(error){list.textContent="بارگذاری عکس‌ها ناموفق بود: "+error.message;}
+}
+
+$("uploadClassroomGalleryBtn").addEventListener("click", async () => {
+ await uploadGalleryImages("classroomGalleryUpload", "uploadClassroomGalleryBtn", "classroomGalleryUrls");
+ await loadClassroomGallery();
+});
+loadClassroomGallery();
 $("uploadFacilityGalleryBtn").addEventListener("click", () =>
   uploadGalleryImages("facilityGalleryUpload", "uploadFacilityGalleryBtn", "facilityGalleryUrls")
 );

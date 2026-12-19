@@ -893,8 +893,8 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
     const urls = [];
     for (let index = 0; index < files.length; index++) {
       status("در حال آپلود عکس " + (index + 1) + " از " + files.length + "...");
-      const folderNames = { classroomGalleryUrls:"classrooms", facilityGalleryUrls:"facilities", feesGalleryUrls:"fees", transportGalleryUrls:"transport", registrationGalleryUrls:"registration", rulesGalleryUrls:"rules", recreationGalleryUrls:"recreation" };
-      const folder = "/tolo-aftab/" + (folderNames[fieldName] || "other");
+      // All gallery photos use the Worker-approved root folder; Firestore keeps each section separate.
+      const folder = "/tolo-aftab";
       const uploaded = await uploadToImageKit(files[index], folder);
       urls.push(uploaded.url);
     }

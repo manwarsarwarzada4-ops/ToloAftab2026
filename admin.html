@@ -224,7 +224,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <button class="btn light" type="button" id="uploadFounderPhoto">آپلود عکس مؤسس</button>
   <button class="btn gold" type="button" id="saveFounder">ذخیره معلومات مؤسس</button>
 
-  <button class="btn gold" type="button" data-save-field="managementInfo">ذخیره معلومات مدیر و مؤسس</button>
   </section>
 
   <section class="card">
@@ -899,8 +898,29 @@ async function uploadProfilePhoto(kind){
   button.disabled = false;
  }
 }
-$("saveDirector").onclick=()=>saveProfile("director"); $("saveFounder").onclick=()=>saveProfile("founder");
-$("uploadDirectorPhoto").onclick=()=>uploadProfilePhoto("director"); $("uploadFounderPhoto").onclick=()=>uploadProfilePhoto("founder");
+// دکمه‌های ذخیره معلومات مدیر و مؤسس کاملاً مستقل هستند.
+$("saveDirector").addEventListener("click", () => saveProfile("director"));
+$("saveFounder").addEventListener("click", () => saveProfile("founder"));
+
+// دکمه‌های آپلود عکس مدیر و مؤسس نیز مستقل عمل می‌کنند.
+$("uploadDirectorPhoto").addEventListener("click", () => uploadProfilePhoto("director"));
+$("uploadFounderPhoto").addEventListener("click", () => uploadProfilePhoto("founder"));
+
+// پیش‌نمایش عکس انتخاب‌شده، پیش از آپلود
+for (const kind of ["director", "founder"]) {
+ const input = $(kind + "Photo");
+ input.addEventListener("change", () => {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const box = $(kind + "PhotoPreview");
+  box.replaceChildren();
+  const img = document.createElement("img");
+  img.src = URL.createObjectURL(file);
+  img.alt = kind === "director" ? "پیش‌نمایش عکس مدیر" : "پیش‌نمایش عکس مؤسس";
+  img.style.cssText = "width:130px;height:130px;object-fit:cover;border-radius:12px;border:1px solid #ccd8e5";
+  box.append(img);
+ });
+}
 
 // سیستم آپلود عکس از طریق Worker امن؛ کلید خصوصی هرگز به مرورگر فرستاده نمی‌شود.
 const IMAGEKIT_UPLOAD_URL = "https://imagekit-upload.jasimsarwarzada.workers.dev/";

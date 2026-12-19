@@ -374,6 +374,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </label>
   <button id="uploadFacilityGalleryBtn" class="btn gold" type="button">آپلود عکس‌های امکانات</button>
 
+  <hr>
+  <h3>حذف عکس‌های ذخیره‌شده</h3>
+  <p class="muted">عکس مورد نظر را حذف کنید؛ با حذف آن، عکس از سایت عمومی نیز برداشته می‌شود.</p>
+  <div id="allPhotosManager"></div>
+
  </section>
 
  <!-- استادان -->
@@ -440,7 +445,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 import {
  initializeApp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+ , deleteField } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
  getAuth,
@@ -507,6 +512,7 @@ onAuthStateChanged(auth, async user => {
    await loadDetails();
    await loadTeachers();
    await loadNews();
+   await loadAllPhotosManager();
    status("با موفقیت وارد پنل مدیریت شدید.");
   }catch(error){
    status("خطا در دریافت اطلاعات: " + error.message);
@@ -911,6 +917,7 @@ async function uploadGalleryImages(inputId, buttonId, fieldName) {
 
     status("تمام " + urls.length + " عکس با موفقیت آپلود شد.");
     input.value = "";
+    await loadAllPhotosManager();
   } catch (error) {
     status("خطا در آپلود عکس‌ها: " + error.message);
     alert("خطا در آپلود عکس‌ها: " + error.message);
@@ -980,6 +987,54 @@ $("uploadRecreationGalleryBtn").addEventListener("click", () =>
 );
 
 
+
+
+async function loadAllPhotosManager(){
+ const box=$("allPhotosManager"); if(!box) return;
+ box.replaceChildren();
+ try{
+  requireAdmin();
+  const ref=doc(db,"school","media"), snap=await getDoc(ref), data=snap.exists()?snap.data():{};
+  const groups=[
+   ["لوگوی مکتب","schoolLogoUrl",true],["عکس نمای مکتب","schoolFrontUrl",true],
+   ["عکس مدیر","directorPhotoUrl",true],["عکس مؤسس","founderPhotoUrl",true],
+   ["عکس‌های صنف‌ها","classroomGalleryUrls",false],["عکس‌های امکانات","facilityGalleryUrls",false],
+   ["عکس‌های فیس‌ها","feesGalleryUrls",false],["عکس‌های ترانسپورت","transportGalleryUrls",false],
+   ["عکس‌های ثبت‌نام","registrationGalleryUrls",false],["عکس‌های قوانین","rulesGalleryUrls",false],
+   ["عکس‌های تفریگاه","recreationGalleryUrls",false],["عکس‌های بخش صنف‌ها","classesInfoImageUrls",false],
+   ["عکس‌های بخش فیس‌ها","feesInfoImageUrls",false],["عکس‌های بخش ترانسپورت","transportInfoImageUrls",false],
+   ["عکس‌های بخش ثبت‌نام","registrationInfoImageUrls",false],["عکس‌های بخش امکانات","facilitiesInfoImageUrls",false],
+   ["عکس‌های بخش قوانین","rulesInfoImageUrls",false],["عکس‌های بخش مدیریت","managementInfoImageUrls",false],
+   ["عکس‌های بخش تفریگاه","recreationInfoImageUrls",false],["عکس‌های بخش درباره من","aboutMeInfoImageUrls",false],
+   ["عکس‌های بخش تماس","contactInfoImageUrls",false],["عکس‌های بخش آدرس","addressInfoImageUrls",false],
+   ["عکس‌های بخش شماره تماس","phoneInfoImageUrls",false],["عکس‌های بخش تقسیم اوقات","timetableInfoImageUrls",false]
+  ];
+  let count=0;
+  for(const [label,key,single] of groups){
+   const values=single?(data[key]?[data[key]]:[]):(Array.isArray(data[key])?data[key]:[]);
+   if(!values.length) continue;
+   const heading=document.createElement("h4"); heading.textContent=label; box.append(heading);
+   const grid=document.createElement("div"); grid.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"; box.append(grid);
+   values.forEach(url=>{
+    const card=document.createElement("div"); card.className="item";
+    const img=document.createElement("img"); img.src=url; img.alt=label; img.style.cssText="width:100%;height:100px;object-fit:cover;border-radius:8px";
+    const del=document.createElement("button"); del.type="button"; del.className="btn danger"; del.textContent="حذف عکس";
+    del.onclick=async()=>{
+     if(!confirm("آیا مطمئن هستید این عکس از سایت حذف شود؟")) return;
+     del.disabled=true;
+     try{
+      requireAdmin(); const fresh=await getDoc(ref); const latest=fresh.exists()?fresh.data():{};
+      if(single){if(latest[key]!==url) throw new Error("عکس تغییر کرده است؛ فهرست را تازه کنید."); await setDoc(ref,{[key]:deleteField(),updatedAt:Date.now()},{merge:true});}
+      else{const arr=Array.isArray(latest[key])?[...latest[key]]:[];const pos=arr.indexOf(url);if(pos<0)throw new Error("عکس دیگر در فهرست نیست؛ تازه‌سازی کنید.");arr.splice(pos,1);await setDoc(ref,{[key]:arr,updatedAt:Date.now()},{merge:true});}
+      status("عکس از سایت حذف شد."); await loadAllPhotosManager();
+     }catch(e){status("حذف عکس ناموفق بود: "+e.message);del.disabled=false;}
+    };
+    card.append(img,del);grid.append(card);count++;
+   });
+  }
+  if(!count) box.textContent="هیچ عکسی برای حذف ثبت نشده است.";
+ }catch(e){box.textContent="بارگذاری فهرست عکس‌ها ناموفق بود: "+e.message;}
+}
 
 </script>
 </body>

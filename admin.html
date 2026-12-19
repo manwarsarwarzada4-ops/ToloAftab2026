@@ -213,12 +213,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <label class="field">نام مدیر<input id="directorName"></label>
   <label class="field">معرفی مدیر<textarea id="directorBio"></textarea></label>
   <label class="field">عکس مدیر<input id="directorPhoto" type="file" accept="image/*"></label>
+  <div id="directorPhotoPreview" class="muted">هنوز عکسی برای مدیر ثبت نشده است.</div>
   <button class="btn light" type="button" id="uploadDirectorPhoto">آپلود عکس مدیر</button>
   <button class="btn gold" type="button" id="saveDirector">ذخیره معلومات مدیر</button>
   <hr><h3>مؤسس مکتب</h3>
   <label class="field">نام مؤسس<input id="founderName"></label>
   <label class="field">معرفی مؤسس<textarea id="founderBio"></textarea></label>
   <label class="field">عکس مؤسس<input id="founderPhoto" type="file" accept="image/*"></label>
+  <div id="founderPhotoPreview" class="muted">هنوز عکسی برای مؤسس ثبت نشده است.</div>
   <button class="btn light" type="button" id="uploadFounderPhoto">آپلود عکس مؤسس</button>
   <button class="btn gold" type="button" id="saveFounder">ذخیره معلومات مؤسس</button>
 
@@ -511,6 +513,7 @@ onAuthStateChanged(auth, async user => {
    status("در حال دریافت معلومات...");
    await loadInfo();
    await loadDetails();
+   await loadProfilePhotos();
    await loadTeachers();
    await loadNews();
    await loadAllPhotosManager();
@@ -836,11 +839,65 @@ async function uploadSectionPhotos(field,inputId){
 }
 document.querySelectorAll("[data-upload-section]").forEach(b=>b.addEventListener("click",()=>uploadSectionPhotos(b.dataset.uploadSection,b.dataset.uploadSection+"Photos")));
 async function saveProfile(kind){
- try{requireAdmin();await setDoc(doc(db,"school","details"),{[kind+"Name"]:$(kind+"Name").value.trim(),[kind+"Bio"]:$(kind+"Bio").value.trim()},{merge:true});status("معلومات ذخیره شد.");}catch(e){status(e.message);}
+ const button = $("save" + (kind === "director" ? "Director" : "Founder"));
+ button.disabled = true;
+ try {
+  requireAdmin();
+  const name = $(kind + "Name").value.trim();
+  const bio = $(kind + "Bio").value.trim();
+  if (!name && !bio) throw new Error("لطفاً نام یا معرفی را وارد کنید.");
+  await setDoc(doc(db,"school","details"), {
+   [kind + "Name"]: name,
+   [kind + "Bio"]: bio,
+   updatedAt: Date.now()
+  }, {merge:true});
+  status("معلومات " + (kind === "director" ? "مدیر" : "مؤسس") + " با موفقیت در Firebase ذخیره شد.");
+ } catch(e) {
+  status("ذخیره معلومات ناموفق بود: " + e.message);
+ } finally {
+  button.disabled = false;
+ }
+}
+async function loadProfilePhotos(){
+ requireAdmin();
+ const snap = await getDoc(doc(db,"school","media"));
+ const data = snap.exists() ? snap.data() : {};
+ for (const kind of ["director","founder"]) {
+  const box = $(kind + "PhotoPreview");
+  box.replaceChildren();
+  const url = data[kind + "PhotoUrl"];
+  if (!url) { box.textContent = "هنوز عکسی برای " + (kind === "director" ? "مدیر" : "مؤسس") + " ثبت نشده است."; continue; }
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "عکس " + (kind === "director" ? "مدیر" : "مؤسس");
+  img.style.cssText = "width:130px;height:130px;object-fit:cover;border-radius:12px;border:1px solid #ccd8e5";
+  box.append(img);
+ }
 }
 async function uploadProfilePhoto(kind){
- const file=$(kind+"Photo").files[0];if(!file){status("عکس را انتخاب کنید.");return;}
- try{requireAdmin();if(!file.type.startsWith("image/")||file.size>10*1024*1024)throw new Error("عکس نامعتبر یا بزرگ‌تر از ۱۰ مگابایت است.");const result=await uploadToImageKit(file,"/tolo-aftab");await setDoc(doc(db,"school","media"),{[kind+"PhotoUrl"]:result.url},{merge:true});$(kind+"Photo").value="";status("عکس ذخیره شد.");}catch(e){status("خطا: "+e.message);}
+ const button = $("upload" + (kind === "director" ? "Director" : "Founder") + "Photo");
+ const file = $(kind + "Photo").files[0];
+ if (!file) { status("لطفاً عکس " + (kind === "director" ? "مدیر" : "مؤسس") + " را انتخاب کنید."); return; }
+ button.disabled = true;
+ try {
+  requireAdmin();
+  if (!file.type.startsWith("image/")) throw new Error("فایل انتخاب‌شده عکس نیست.");
+  if (file.size > 10 * 1024 * 1024) throw new Error("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد.");
+  status("عکس در حال آپلود است...");
+  const result = await uploadToImageKit(file,"/tolo-aftab");
+  await setDoc(doc(db,"school","media"), {
+   [kind + "PhotoUrl"]: result.url,
+   updatedAt: Date.now()
+  }, {merge:true});
+  $(kind + "Photo").value = "";
+  await loadProfilePhotos();
+  await loadAllPhotosManager();
+  status("عکس " + (kind === "director" ? "مدیر" : "مؤسس") + " با موفقیت آپلود و ذخیره شد.");
+ } catch(e) {
+  status("آپلود عکس ناموفق بود: " + e.message);
+ } finally {
+  button.disabled = false;
+ }
 }
 $("saveDirector").onclick=()=>saveProfile("director"); $("saveFounder").onclick=()=>saveProfile("founder");
 $("uploadDirectorPhoto").onclick=()=>uploadProfilePhoto("director"); $("uploadFounderPhoto").onclick=()=>uploadProfilePhoto("founder");

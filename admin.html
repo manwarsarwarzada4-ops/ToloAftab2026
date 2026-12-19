@@ -683,7 +683,25 @@ async function loadTeachers(){
    }
   };
 
-  item.append(name,subject,qualification,experience,bio,del);
+  if(data.photoUrl){
+   const removePhoto=document.createElement("button");
+   removePhoto.className="btn danger";
+   removePhoto.type="button";
+   removePhoto.textContent="حذف عکس استاد";
+   removePhoto.onclick=async()=>{
+    if(!confirm("آیا فقط عکس این استاد حذف شود؟ معلومات استاد باقی می‌ماند.")) return;
+    removePhoto.disabled=true;
+    try{
+     requireAdmin();
+     await setDoc(doc(db,"school_teachers",d.id),{photoUrl:deleteField()},{merge:true});
+     await loadTeachers();
+     status("عکس استاد حذف شد؛ معلومات استاد باقی ماند.");
+    }catch(error){status("حذف عکس استاد ناموفق بود: "+error.message);removePhoto.disabled=false;}
+   };
+   item.append(name,subject,qualification,experience,bio,removePhoto,del);
+  }else{
+   item.append(name,subject,qualification,experience,bio,del);
+  }
   box.append(item);
  });
 }

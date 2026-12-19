@@ -875,6 +875,28 @@
         if (el) el.textContent = d[field] || "";
       });
 
+      // نمایش نام و معرفی مدیر و مؤسس در سایت عمومی
+      [
+        ["director", "مدیر مکتب"],
+        ["founder", "مؤسس مکتب"]
+      ].forEach(([kind, label]) => {
+        const box = document.getElementById(kind + "Public");
+        if (!box) return;
+        box.replaceChildren();
+        const name = d[kind + "Name"] || "";
+        const bio = d[kind + "Bio"] || "";
+        if (name) {
+          const heading = document.createElement("h3");
+          heading.textContent = label + ": " + name;
+          box.append(heading);
+        }
+        if (bio) {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = bio;
+          box.append(paragraph);
+        }
+      });
+
       if (d.phoneInfo) {
         const match = d.phoneInfo.match(/[+0-9۰-۹٠-٩][0-9۰-۹٠-٩ ()-]{5,}/);
         if (match) {
